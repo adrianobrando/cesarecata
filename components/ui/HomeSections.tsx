@@ -5,6 +5,7 @@ import Image from "next/image";
 import { libri } from "@/data/libri";
 import AnimatedText from "./AnimatedText";
 import Button from "./Button";
+import HomeVideos from "./HomeVideos";
 
 const programs = [
   {
@@ -178,6 +179,7 @@ export default function HomeSections() {
           </div>
         </div>
       </section>
+      <HomeVideos />
     </>
   );
 }

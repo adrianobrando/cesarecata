@@ -2,11 +2,10 @@ export const runtime = 'edge';
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import AnimatedText from "@/components/ui/AnimatedText";
-import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
+import { EventRow } from "@/components/ui/EventDetails";
 import Hero from "@/components/ui/Hero";
 import { ShowDatesSkeleton } from "@/components/ui/Skeleton";
 import { spettacoli, type Spettacolo } from "@/data/spettacoli";
@@ -16,14 +15,14 @@ import { getSupabase } from "@/lib/supabase";
 import { pageMetadata } from "@/lib/site";
 import type { Event } from "@/types/database";
 
-type ShowEvent = Pick<Event, "id" | "event_date" | "location" | "entry_type" | "ticket_link">;
+type ShowEvent = Pick<Event, "id" | "event_date" | "location" | "title" | "entry_type" | "ticket_link">;
 
 
 async function UpcomingDates({ show }: { show: Spettacolo }) {
   await connection();
   const query = getSupabase()
     .from("events")
-    .select("id, event_date, location, entry_type, ticket_link", { count: "exact" });
+    .select("id, event_date, location, title, entry_type, ticket_link", { count: "exact" });
 
   const filtered = show.legacy_ref && show.legacy_ref !== show.id
     ? query.or(`show_reference.eq.${show.id},show_reference.eq.${show.legacy_ref}`)
@@ -44,18 +43,14 @@ async function UpcomingDates({ show }: { show: Spettacolo }) {
   return (
     <section aria-labelledby="upcoming-dates" className="mt-8 lg:mt-0">
       <AnimatedText as="h2" id="upcoming-dates" className="font-display text-2xl font-semibold text-dark-blue">Prossime date</AnimatedText>
-      <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+      <ul className="mt-4 divide-y divide-gray-200">
         {events.map((event) => (
-          <li key={event.id} className="flex flex-col items-start gap-4 rounded-2xl bg-white p-5">
-            <EventDateLocation event={event} />
-            <EventEntry event={event} />
-            <Link
-              href={`/calendario?mese=${monthKey(new Date(event.event_date))}#evento-${encodeURIComponent(event.id)}`}
-              className="-my-3 py-3 font-sans text-sm font-semibold text-primary-blue underline underline-offset-4 hover:text-dark-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
-            >
-              Vedi nel calendario
-            </Link>
-          </li>
+          <EventRow
+            key={event.id}
+            event={event}
+            href={`/calendario?mese=${monthKey(new Date(event.event_date))}#evento-${encodeURIComponent(event.id)}`}
+            showCalendarLabel
+          />
         ))}
       </ul>
     </section>

@@ -1,9 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { connection } from "next/server";
 import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
-import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
+import { EventRow } from "@/components/ui/EventDetails";
 import { monthKey } from "@/lib/calendar-months";
 import { getSupabase } from "@/lib/supabase";
 import type { Event } from "@/types/database";
@@ -45,33 +43,13 @@ export default async function HomeUpcomingEvents() {
       {events === null ? (
         <p role="alert" className="mt-6 text-slate-700">Impossibile caricare gli eventi. Riprova più tardi.</p>
       ) : (
-        <ul className={`mt-6 grid gap-4 ${events.length > 1 ? "md:grid-cols-2" : ""} ${events.length > 2 ? "xl:grid-cols-3" : ""}`}>
+        <ul className="mt-6 divide-y divide-gray-200">
           {events.map((event) => (
-            <li key={event.id} className="min-w-0">
-              <article className={`flex h-full flex-col gap-4 rounded-2xl bg-white p-5 [overflow-wrap:anywhere] sm:p-6 ${events.length === 1 ? "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-6" : ""}`}>
-                <div className="flex items-start gap-4">
-                  {event.image_url && (
-                    <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-lg bg-light-blue">
-                      <Image src={event.image_url} alt="" fill unoptimized sizes="5rem" className="object-cover" />
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <h3 className="break-words font-display text-xl font-semibold leading-tight text-dark-blue">
-                      <Link
-                        href={`/calendario?mese=${monthKey(new Date(event.event_date))}#evento-${encodeURIComponent(event.id)}`}
-                        className="block min-h-11 break-words py-2 underline decoration-primary-blue/40 underline-offset-4 hover:decoration-primary-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
-                      >
-                        {event.title}
-                      </Link>
-                    </h3>
-                    {event.subtitle && <p className="mt-1 text-pretty text-sm leading-snug text-slate-700">{event.subtitle}</p>}
-                    {event.performers && <p className="mt-2 text-pretty text-sm leading-snug text-slate-600">{event.performers}</p>}
-                  </div>
-                </div>
-                <EventDateLocation event={event} compact />
-                <div className={events.length === 1 ? "mt-auto lg:mt-0" : "mt-auto"}><EventEntry event={event} compact /></div>
-              </article>
-            </li>
+            <EventRow
+              key={event.id}
+              event={event}
+              href={`/calendario?mese=${monthKey(new Date(event.event_date))}#evento-${encodeURIComponent(event.id)}`}
+            />
           ))}
         </ul>
       )}

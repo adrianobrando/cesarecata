@@ -1,12 +1,11 @@
 export const runtime = 'edge';
 
-import Image from "next/image";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import CalendarEventScroll from "@/components/ui/CalendarEventScroll";
-import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
+import { EventRow } from "@/components/ui/EventDetails";
 import Hero from "@/components/ui/Hero";
 import { EventListSkeleton } from "@/components/ui/Skeleton";
 import { formatMonth, isCalendarMonth, monthKey, monthStartUtc, shiftMonth } from "@/lib/calendar-months";
@@ -69,43 +68,9 @@ async function EventList({ months }: { months: string[] }) {
           {monthEvents.length === 0 ? (
             <p className="text-slate-700">Nessun evento in programma per questo mese</p>
           ) : (
-            <ul className="space-y-6">
+            <ul className="divide-y divide-gray-200">
               {monthEvents.map((event) => (
-                <li key={event.id} id={`evento-${event.id}`} className="scroll-mt-24">
-                  <article className="grid gap-4 overflow-hidden rounded-2xl bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-6">
-                    <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
-                      {event.image_url && (
-                        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-light-blue lg:aspect-square lg:w-24">
-                          <Image
-                            src={event.image_url}
-                            alt=""
-                            fill
-                            unoptimized
-                            sizes="(min-width: 1024px) 6rem, 100vw"
-                            className="object-cover"
-                          />
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <h3 className="font-display text-xl font-semibold leading-tight text-dark-blue sm:text-2xl lg:text-xl">
-                          {event.title}
-                        </h3>
-                        <p className="mt-1 text-pretty text-sm leading-snug text-slate-700 sm:text-base lg:text-sm">
-                          {event.subtitle}
-                        </p>
-                        {event.performers && (
-                          <p className="mt-2 text-pretty text-sm leading-snug text-slate-600">{event.performers}</p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="min-w-0">
-                      <EventDateLocation event={event} compact />
-                    </div>
-                    <div>
-                      <EventEntry event={event} compact />
-                    </div>
-                  </article>
-                </li>
+                <EventRow key={event.id} id={`evento-${event.id}`} event={event} />
               ))}
               <CalendarEventScroll key={months[0]} />
             </ul>

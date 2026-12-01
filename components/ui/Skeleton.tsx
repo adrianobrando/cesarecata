@@ -32,22 +32,16 @@ export function EventListSkeleton() {
   return (
     <LoadingRegion label="Caricamento degli eventi..." className="mt-10">
       <Block className="h-9 w-44" />
-      <div className="mt-6 space-y-6">
+      <div className="mt-6 divide-y divide-gray-200">
         {[0, 1, 2].map((item) => (
           <div
             key={item}
-            className="grid gap-4 rounded-2xl bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-6"
+            className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center"
           >
-            <div className="flex items-center gap-4">
-              <Block className="hidden size-24 shrink-0 lg:block" />
-              <div className="flex-1 space-y-3">
-                <Block className="h-6 w-3/4" />
-                <Block className="h-4 w-1/2" />
-              </div>
-            </div>
-            <div className="space-y-3">
-              <Block className="h-4 w-40" />
-              <Block className="h-4 w-32" />
+            <Block className="h-12 w-24 shrink-0" />
+            <div className="min-w-0 flex-1 space-y-3">
+              <Block className="h-6 w-3/4" />
+              <Block className="h-4 w-1/2" />
             </div>
             <Block className="h-9 w-36 rounded-full" />
           </div>
@@ -94,9 +88,12 @@ export function ShowDatesSkeleton() {
   return (
     <LoadingRegion label="Caricamento delle date..." className="mt-8 lg:mt-0" data-dates-loading>
       <Block className="h-8 w-40" />
-      <div className="mt-4 space-y-4 rounded-2xl bg-white p-5">
-        <Block className="h-4 w-40" />
-        <Block className="h-4 w-32" />
+      <div className="mt-4 flex flex-col gap-4 py-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <Block className="h-12 w-24 shrink-0" />
+        <div className="min-w-48 flex-1 space-y-3">
+          <Block className="h-6 w-3/4" />
+          <Block className="h-4 w-1/2" />
+        </div>
         <Block className="h-9 w-36 rounded-full" />
       </div>
     </LoadingRegion>

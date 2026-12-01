@@ -4,6 +4,7 @@ import WhatsAppButton from "./WhatsAppButton";
 const columns = [
   {
     title: "Esplora",
+    action: null,
     links: [
       { label: "Biografia", href: "/biografia" },
       { label: "Lezioni-Spettacolo", href: "/lezioni-spettacolo" },
@@ -12,6 +13,7 @@ const columns = [
   },
   {
     title: "Scopri",
+    action: null,
     links: [
       { label: "Libri e Scritti", href: "/libri-e-scritti" },
       { label: "I Corsi", href: "/corsi" },
@@ -20,7 +22,11 @@ const columns = [
   },
   {
     title: "Risorse",
-    links: [{ label: "Contatti", href: "/contatti" }],
+    action: <WhatsAppButton />,
+    links: [
+      { label: "Contatti", href: "/contatti" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+    ],
   },
 ];
 
@@ -47,11 +53,6 @@ const socialIcons = [
   },
 ];
 
-const contacts = [
-  { label: "Scrivimi", email: "cesarecatacesare@gmail.com" },
-  { label: "Info & Spettacoli", email: "info@lagruproduzioni.com" },
-];
-
 const linkFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue";
 
@@ -76,7 +77,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          {columns.map(({ title, links }) => {
+          {columns.map(({ title, links, action }) => {
             const titleId = `footer-${title.toLowerCase()}`;
             return (
               <nav key={title} aria-labelledby={titleId}>
@@ -94,35 +95,12 @@ export default function Footer() {
                       </Link>
                     </li>
                   ))}
+                  {action && <li>{action}</li>}
                 </ul>
               </nav>
             );
           })}
         </div>
-        <div className="mt-10 flex flex-col gap-6 border-t border-primary-blue/15 pt-8 md:flex-row md:items-end md:justify-between">
-          <ul aria-label="Contatti" className="flex flex-col gap-4 sm:flex-row sm:gap-12">
-            {contacts.map(({ label, email }) => (
-              <li key={email}>
-                <p className="font-sans text-sm text-slate-700">{label}</p>
-                <a
-                  href={`mailto:${email}`}
-                  className={`inline-flex min-h-11 items-center break-all text-base text-primary-blue underline underline-offset-4 hover:text-dark-blue ${linkFocus}`}
-                >
-                  {email}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div>
-            <WhatsAppButton />
-          </div>
-        </div>
-        <Link
-          href="/privacy-policy"
-          className={`mt-4 inline-flex min-h-11 items-center font-sans text-sm text-slate-700 underline underline-offset-4 hover:text-primary-blue ${linkFocus}`}
-        >
-          Privacy Policy
-        </Link>
       </div>
     </footer>
   );
