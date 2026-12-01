@@ -12,6 +12,7 @@ import { spettacoli } from "@/data/spettacoli";
 import { viaggi } from "@/data/viaggi";
 import { courseSearchEntries, searchItems } from "@/lib/search";
 import { splitShowDescription } from "@/lib/show-description";
+import { pageMetadata } from "@/lib/site";
 import { slugify } from "@/lib/utils";
 
 type SearchParams = Promise<{ q?: string | string[] }>;
@@ -109,6 +110,13 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
     </div>
   );
 }
+
+export const metadata = pageMetadata({
+  title: "Cerca",
+  description: "Cerca tra libri, corsi, spettacoli e viaggi letterari di Cesare Catà.",
+  path: "/cerca",
+  noindex: true,
+});
 
 export default function CercaPage({ searchParams }: { searchParams: SearchParams }) {
   return (

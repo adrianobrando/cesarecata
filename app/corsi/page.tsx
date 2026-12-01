@@ -3,7 +3,15 @@ import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import OpenDetailsOnHash from "@/components/ui/OpenDetailsOnHash";
 import { corsi } from "@/data/corsi";
+import { pageMetadata } from "@/lib/site";
 import { slugify } from "@/lib/utils";
+
+export const metadata = pageMetadata({
+  title: "I corsi",
+  description:
+    "Scopri i corsi di Cesare Catà su letteratura, filosofia e Shakespeare: percorsi di approfondimento per appassionati e curiosi.",
+  path: "/corsi",
+});
 
 export default function CorsiPage() {
   return (

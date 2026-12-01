@@ -4,6 +4,17 @@ import { Suspense } from "react";
 import Hero from "@/components/ui/Hero";
 import HomeSections from "@/components/ui/HomeSections";
 import HomeUpcomingEvents from "@/components/ui/HomeUpcomingEvents";
+import { pageMetadata, SITE_NAME } from "@/lib/site";
+
+export const metadata = {
+  ...pageMetadata({
+    title: `${SITE_NAME} | Sito ufficiale`,
+    description:
+      "Il sito ufficiale di Cesare Catà: scopri libri, lezioni-spettacolo, corsi e viaggi letterari tra filosofia, poesia e Shakespeare.",
+    path: "/",
+  }),
+  title: { absolute: `${SITE_NAME} | Sito ufficiale` },
+};
 
 export default function Home() {
   return (

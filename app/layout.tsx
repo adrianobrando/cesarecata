@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import Footer from "../components/ui/Footer";
 import Header from "../components/ui/Header";
+import { IS_INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -15,8 +16,11 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Progetto Next.js",
-  description: "Un progetto Next.js con Tailwind CSS e Supabase.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} | Sito ufficiale`, template: `%s | ${SITE_NAME}` },
+  description:
+    "Il sito ufficiale di Cesare Catà: libri, lezioni-spettacolo, corsi e viaggi letterari tra filosofia, poesia e Shakespeare.",
+  robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

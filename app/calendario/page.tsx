@@ -10,6 +10,7 @@ import Hero from "@/components/ui/Hero";
 import { EventListSkeleton } from "@/components/ui/Skeleton";
 import { formatMonth, isCalendarMonth, monthKey, monthStartUtc, shiftMonth } from "@/lib/calendar-months";
 import { getSupabase } from "@/lib/supabase";
+import { pageMetadata } from "@/lib/site";
 import type { Event } from "@/types/database";
 
 type CalendarEvent = Pick<
@@ -150,6 +151,13 @@ async function CalendarContent({ searchParams }: { searchParams: Promise<{ mese?
     </>
   );
 }
+
+export const metadata = pageMetadata({
+  title: "Calendario eventi",
+  description:
+    "Il calendario degli appuntamenti di Cesare Catà: scopri le prossime date di spettacoli, lezioni e incontri.",
+  path: "/calendario",
+});
 
 export default function CalendarioPage({ searchParams }: { searchParams: Promise<{ mese?: string | string[] }> }) {
   return (

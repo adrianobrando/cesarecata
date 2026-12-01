@@ -14,6 +14,7 @@ import { monthKey } from "@/lib/calendar-months";
 import { countShowDates, formatShowDates, getFirstShowDate, getShowDateCount } from "@/lib/show-dates";
 import { splitShowDescription } from "@/lib/show-description";
 import { getSupabase } from "@/lib/supabase";
+import { pageMetadata } from "@/lib/site";
 import type { Event } from "@/types/database";
 
 type ShowDate = Pick<Event, "id" | "event_date" | "show_reference">;
@@ -83,6 +84,13 @@ async function ShowGrid() {
     </>
   );
 }
+
+export const metadata = pageMetadata({
+  title: "Lezioni-spettacolo",
+  description:
+    "Scopri le lezioni-spettacolo di Cesare Catà: racconti in scena tra letteratura, filosofia e teatro, con le prossime date.",
+  path: "/lezioni-spettacolo",
+});
 
 export default function LezioniSpettacoloPage() {
   return (

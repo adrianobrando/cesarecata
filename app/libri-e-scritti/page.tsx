@@ -1,6 +1,7 @@
 import BooksCarousel from "@/components/ui/BooksCarousel";
 import Hero from "@/components/ui/Hero";
 import { libri } from "@/data/libri";
+import { pageMetadata } from "@/lib/site";
 
 const curatele = [
   "P.L. Travers, La sapienza segreta delle api (Liberilibri, 2018)",
@@ -111,6 +112,13 @@ function PublicationSection({ title, items, visibleCount }: PublicationSectionPr
     </article>
   );
 }
+
+export const metadata = pageMetadata({
+  title: "Libri e scritti",
+  description:
+    "Scopri i libri, le curatele e gli articoli accademici di Cesare Catà: saggi e opere su Shakespeare, filosofia e poesia.",
+  path: "/libri-e-scritti",
+});
 
 export default function LibriEScrittiPage() {
   return (

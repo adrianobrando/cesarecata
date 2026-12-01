@@ -3,6 +3,7 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { libri } from "@/data/libri";
+import { pageMetadata } from "@/lib/site";
 
 const pubblicazioniRecenti = libri.filter(({ id }) =>
   ["tra-i-pub-e-le-fate", "addio-cavaliere", "contro-il-morire-della-luce"].includes(id),
@@ -11,6 +12,13 @@ const pubblicazioniRecenti = libri.filter(({ id }) =>
 const sectionClassName =
   "py-10 first:pt-0 last:pb-0 sm:py-12 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-12";
 const paragraphClassName = "max-w-[68ch] text-pretty text-lg leading-relaxed text-slate-700";
+
+export const metadata = pageMetadata({
+  title: "Biografia",
+  description:
+    "Scopri la biografia di Cesare Catà: formazione, studi in Irlanda, insegnamento e pubblicazioni tra filosofia, letteratura e teatro.",
+  path: "/biografia",
+});
 
 export default function BiografiaPage() {
   return (

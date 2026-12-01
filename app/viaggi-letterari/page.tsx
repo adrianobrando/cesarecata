@@ -2,7 +2,15 @@ import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { viaggi } from "@/data/viaggi";
+import { pageMetadata } from "@/lib/site";
 import { slugify } from "@/lib/utils";
+
+export const metadata = pageMetadata({
+  title: "Viaggi letterari",
+  description:
+    "Scopri i viaggi letterari di Cesare Catà: itinerari nei luoghi di poeti e scrittori, tra paesaggi, storie e letteratura.",
+  path: "/viaggi-letterari",
+});
 
 export default function ViaggiLetterariPage() {
   return (

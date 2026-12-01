@@ -1,5 +1,6 @@
 export const runtime = 'edge';
 
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -11,6 +12,7 @@ import { spettacoli, type Spettacolo } from "@/data/spettacoli";
 import { monthKey } from "@/lib/calendar-months";
 import { splitShowDescription } from "@/lib/show-description";
 import { getSupabase } from "@/lib/supabase";
+import { pageMetadata } from "@/lib/site";
 import type { Event } from "@/types/database";
 
 type ShowEvent = Pick<Event, "id" | "event_date" | "location" | "entry_type" | "ticket_link">;
@@ -57,6 +59,19 @@ async function UpcomingDates({ show }: { show: Spettacolo }) {
       </ul>
     </section>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const show = spettacoli.find((item) => item.id === slug);
+  if (!show) return { title: "Spettacolo non trovato", robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: show.title,
+    description: show.description.replace(/\s+/g, " ").trim().slice(0, 160),
+    path: `/lezioni-spettacolo/${show.id}`,
+    image: show.image,
+  });
 }
 
 export default async function SpettacoloPage({ params }: { params: Promise<{ slug: string }> }) {

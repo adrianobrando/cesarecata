@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Hero from "@/components/ui/Hero";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Contatti",
+  description:
+    "Contatta Cesare Catà per informazioni, collaborazioni, corsi e spettacoli: scrivi un'email o rivolgiti a Lagrù Produzioni.",
+  path: "/contatti",
+});
 
 export default function ContattiPage() {
   return (
