@@ -117,6 +117,12 @@ export default function Footer() {
             <WhatsAppButton />
           </div>
         </div>
+        <Link
+          href="/privacy-policy"
+          className={`mt-4 inline-flex min-h-11 items-center font-sans text-sm text-slate-700 underline underline-offset-4 hover:text-primary-blue ${linkFocus}`}
+        >
+          Privacy Policy
+        </Link>
       </div>
     </footer>
   );

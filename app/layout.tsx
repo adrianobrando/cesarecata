@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import CookieBanner from "../components/ui/CookieBanner";
 import Footer from "../components/ui/Footer";
 import Header from "../components/ui/Header";
 import { IS_INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );
