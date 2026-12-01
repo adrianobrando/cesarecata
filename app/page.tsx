@@ -1,5 +1,9 @@
+export const runtime = "edge";
+
+import { Suspense } from "react";
 import Hero from "@/components/ui/Hero";
 import HomeSections from "@/components/ui/HomeSections";
+import HomeUpcomingEvents from "@/components/ui/HomeUpcomingEvents";
 
 export default function Home() {
   return (
@@ -12,6 +16,9 @@ export default function Home() {
         videoUrl="/videos/hero-video_cesare.mp4"
         cta={{ label: "Scopri i prossimi eventi", href: "/calendario" }}
       />
+      <Suspense fallback={null}>
+        <HomeUpcomingEvents />
+      </Suspense>
       <HomeSections />
     </main>
   );

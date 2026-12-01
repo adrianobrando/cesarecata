@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WhatsAppButton from "./WhatsAppButton";
 
 const columns = [
   {
@@ -46,40 +47,76 @@ const socialIcons = [
   },
 ];
 
+const contacts = [
+  { label: "Scrivimi", email: "cesarecatacesare@gmail.com" },
+  { label: "Info & Spettacoli", email: "info@lagruproduzioni.com" },
+];
+
+const linkFocus =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue";
+
 export default function Footer() {
   return (
     <footer className="border-t border-light-blue bg-[#e8f3f8]">
-      <div className="site-container grid gap-10 py-16 md:grid-cols-4">
-        <div>
-          <Link href="/" className="font-display text-3xl font-normal text-dark-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue">
-            Cesare Catà
-          </Link>
-          <ul aria-label="Social" className="mt-6 flex gap-2 text-primary-blue">
-            {socialIcons.map(({ name, href, path }) => (
-              <li key={name}>
-                <a href={href} aria-label={name} className="inline-flex h-11 w-11 items-center justify-center hover:text-dark-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
-                    <path d={path} />
-                  </svg>
+      <div className="site-container py-12 sm:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className={`inline-flex min-h-11 items-center font-display text-3xl font-normal text-dark-blue ${linkFocus}`}>
+              Cesare Catà
+            </Link>
+            <ul aria-label="Social" className="-ml-2.5 mt-4 flex text-primary-blue">
+              {socialIcons.map(({ name, href, path }) => (
+                <li key={name}>
+                  <a href={href} aria-label={name} className={`inline-flex h-11 w-11 items-center justify-center hover:text-dark-blue ${linkFocus}`}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
+                      <path d={path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {columns.map(({ title, links }) => {
+            const titleId = `footer-${title.toLowerCase()}`;
+            return (
+              <nav key={title} aria-labelledby={titleId}>
+                <p id={titleId} className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-dark-blue">
+                  {title}
+                </p>
+                <ul className="mt-1">
+                  {links.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className={`inline-flex min-h-11 items-center font-sans text-base text-slate-700 underline-offset-4 hover:text-primary-blue hover:underline ${linkFocus}`}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })}
+        </div>
+        <div className="mt-10 flex flex-col gap-6 border-t border-primary-blue/15 pt-8 md:flex-row md:items-end md:justify-between">
+          <ul aria-label="Contatti" className="flex flex-col gap-4 sm:flex-row sm:gap-12">
+            {contacts.map(({ label, email }) => (
+              <li key={email}>
+                <p className="font-sans text-sm text-slate-700">{label}</p>
+                <a
+                  href={`mailto:${email}`}
+                  className={`inline-flex min-h-11 items-center break-all text-base text-primary-blue underline underline-offset-4 hover:text-dark-blue ${linkFocus}`}
+                >
+                  {email}
                 </a>
               </li>
             ))}
           </ul>
+          <div>
+            <WhatsAppButton />
+          </div>
         </div>
-        {columns.map(({ title, links }) => (
-          <nav key={title} aria-label={title}>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-dark-blue">{title}</h2>
-            <ul className="mt-5 space-y-3">
-              {links.map(({ label, href }) => (
-                <li key={href}>
-                  <Link href={href} className="text-base text-slate-700 underline-offset-4 hover:text-primary-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
       </div>
     </footer>
   );

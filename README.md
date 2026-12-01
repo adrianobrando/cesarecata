@@ -84,6 +84,8 @@ seguito da un salvataggio fallito può lasciare un file inutilizzato nel bucket.
 L'ora inserita usa il fuso del dispositivo e la lista mostra l'ora di Roma.
 Il calendario pubblico `/calendario` mostra gli eventi futuri leggibili tramite
 le policy RLS, aggiornati a ogni richiesta, con gli orari in `Europe/Rome`.
+Anche la homepage è dinamica sul runtime Edge: mostra al massimo tre prossimi
+eventi e nasconde la sezione quando non ce ne sono.
 La pagina `/lezioni-spettacolo` conta le date future per `show_reference` a
 ogni richiesta. Il limite di righe dell'API Supabase deve coprire tutti gli
 eventi futuri: se la risposta è incompleta, la pagina segnala il problema
@@ -122,12 +124,15 @@ responsive condivisi.
 `href`, e `Hero`, configurabile con `title`, `subtitle`, `breadcrumbs`, `home`,
 `videoUrl` e `cta`. Nelle pagine interne la hero usa l'immagine condivisa
 `public/images/bg_cesare-header1.webp`, sfumata verso il basso con una maschera
-CSS. In homepage viene usato il video, con l'immagine come fallback.
+CSS. In homepage il video dispone di un controllo pausa/riproduzione; sui
+dispositivi sotto i 768 px, con movimento ridotto o con risparmio dati
+segnalato dal browser viene usata solo l'immagine.
 `Header` e `Footer` sono inclusi nel layout globale. Le icone social nel footer
 sono segnaposto senza collegamenti finché non vengono forniti gli indirizzi.
 I link di navigazione indicano percorsi previsti, alcune delle cui pagine devono
 ancora essere create. L'header e la pagina contatti rimandano al canale WhatsApp ufficiale.
 La pagina `/libri-e-scritti` mostra i libri in `data/libri.ts`, con descrizioni
 espandibili e immagini provvisorie. I link di acquisto sono segnaposto (`#`).
-La ricerca copre titoli e descrizioni degli spettacoli e dei libri e collega
-ogni risultato alla relativa scheda; i corsi non sono ancora inclusi.
+La ricerca copre spettacoli, libri, corsi e viaggi letterari e collega ogni
+risultato alla relativa scheda o sezione. Per i corsi include anche sottotitoli,
+destinatari e contenuto dei percorsi.

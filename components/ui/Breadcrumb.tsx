@@ -16,7 +16,7 @@ export default function Breadcrumb({ items, variant = "light" }: BreadcrumbProps
   const focusColor = variant === "light" ? "focus-visible:outline-white" : "focus-visible:outline-primary-blue";
 
   return (
-    <nav aria-label="Percorso di navigazione" className={`mt-5 ${textColor}`}>
+    <nav aria-label="Percorso di navigazione" className={`mt-5 font-sans ${textColor}`}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base">
         {items.map(({ label, href }, index) => {
           const current = index === items.length - 1;
@@ -26,7 +26,7 @@ export default function Breadcrumb({ items, variant = "light" }: BreadcrumbProps
               {href && !current ? (
                 <Link
                   href={href}
-                  className={`rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${linkColor} ${focusColor}`}
+                  className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${linkColor} ${focusColor}`}
                 >
                   {label}
                 </Link>

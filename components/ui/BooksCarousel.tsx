@@ -91,7 +91,7 @@ export default function BooksCarousel({ books }: { books: Libro[] }) {
               id={libro.id}
               className="scroll-mt-24"
             >
-              <article className="relative flex h-full flex-col items-center gap-3 overflow-hidden bg-white p-4 sm:gap-4 md:flex-row md:items-stretch">
+              <article className="relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl bg-white p-4 sm:gap-4 md:flex-row md:items-stretch">
                 <div className="relative aspect-[2/3] w-[44%] max-w-[190px] shrink-0 overflow-hidden rounded-md bg-light-blue md:w-[38%] md:max-w-none md:self-start">
                   <Image
                     src={libro.image}

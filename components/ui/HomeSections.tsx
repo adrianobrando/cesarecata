@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { libri } from "@/data/libri";
 import Button from "./Button";
 
 const programs = [
@@ -76,7 +75,7 @@ export default function HomeSections() {
             className="object-cover"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-dark-blue via-dark-blue/85 to-transparent" />
-          <div className="relative mx-auto flex min-h-[32rem] max-w-4xl flex-col items-center justify-end px-6 pb-12 pt-16 text-center text-white sm:min-h-[36rem]">
+          <div className="relative mx-auto flex min-h-[32rem] max-w-4xl flex-col items-start justify-end px-6 pb-12 pt-16 text-left text-white sm:min-h-[36rem] sm:items-center sm:text-center">
             <h2 id="home-shows-title" className="font-display text-4xl font-normal sm:text-5xl">
               Lezioni-Spettacolo
             </h2>
@@ -85,13 +84,9 @@ export default function HomeSections() {
               psicologia archetipica e stand-up comedy per raccontare antiche storie sempre nuove,
               tra incanto e ironia.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button href="/lezioni-spettacolo">Repertorio spettacoli</Button>
-              <Button
-                href="/calendario"
-                variant="secondary"
-                className="border-white bg-white text-dark-blue hover:bg-light-blue"
-              >
+            <div className="mt-8 flex flex-wrap justify-start gap-4 sm:justify-center">
+              <Button href="/lezioni-spettacolo" variant="inverse">Repertorio spettacoli</Button>
+              <Button href="/calendario" variant="inverse">
                 Scopri il calendario
               </Button>
             </div>
@@ -126,8 +121,8 @@ export default function HomeSections() {
               <p className="mt-3 leading-relaxed">{description}</p>
               <Button
                 href={href}
-                variant="secondary"
-                className="mt-6 border-white bg-white text-dark-blue hover:bg-light-blue"
+                variant="inverse"
+                className="mt-6"
               >
                 Scopri di più<span className="sr-only">: {title}</span>
               </Button>
@@ -137,22 +132,8 @@ export default function HomeSections() {
       </section>
 
       <section aria-labelledby="home-books-title" className="site-container pb-20 pt-4 sm:pb-28 sm:pt-6">
-        <div className="relative min-h-[32rem] overflow-hidden rounded-2xl bg-dark-blue sm:min-h-[36rem]">
-          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-3 sm:grid-cols-5">
-            {libri.slice(0, 5).map((libro, index) => (
-              <div key={libro.id} className={`relative ${index >= 3 ? "hidden sm:block" : ""}`}>
-                <Image
-                  src={libro.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 20vw, 33vw"
-                  className="rounded-none object-cover"
-                />
-              </div>
-            ))}
-          </div>
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-dark-blue via-dark-blue/90 to-dark-blue/50" />
-          <div className="relative mx-auto flex min-h-[32rem] max-w-4xl flex-col items-center justify-end px-6 pb-12 pt-16 text-center text-white sm:min-h-[36rem]">
+        <div className="overflow-hidden rounded-2xl bg-dark-blue">
+          <div className="mx-auto flex min-h-[24rem] max-w-4xl flex-col items-start justify-center px-6 py-12 text-left text-white sm:min-h-[28rem] sm:items-center sm:text-center">
             <h2 id="home-books-title" className="font-display text-4xl font-normal sm:text-5xl">
               Libri e Scritti
             </h2>
@@ -160,7 +141,7 @@ export default function HomeSections() {
               Tra filosofia, letteratura e miti, libri e scritti diventano un invito a esplorare
               storie, idee e mondi incantati.
             </p>
-            <Button href="/libri-e-scritti" className="mt-8">
+            <Button href="/libri-e-scritti" variant="inverse" className="mt-8">
               Scopri libri e scritti
             </Button>
           </div>

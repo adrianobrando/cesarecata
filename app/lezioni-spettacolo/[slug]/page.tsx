@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
 import Hero from "@/components/ui/Hero";
+import { ShowDatesSkeleton } from "@/components/ui/Skeleton";
 import { spettacoli, type Spettacolo } from "@/data/spettacoli";
 import { monthKey } from "@/lib/calendar-months";
 import { splitShowDescription } from "@/lib/show-description";
@@ -32,22 +33,22 @@ async function UpcomingDates({ show }: { show: Spettacolo }) {
 
   if (error || count === null || count !== events.length) {
     console.error("Errore nel recupero delle date dello spettacolo:", error ?? "Risultati incompleti");
-    return <p role="alert">Impossibile caricare le prossime date. Riprova più tardi.</p>;
+    return <p role="alert" className="mt-8 lg:mt-0">Impossibile caricare le prossime date. Riprova più tardi.</p>;
   }
 
   if (!events.length) return null;
 
   return (
-    <section aria-labelledby="upcoming-dates">
+    <section aria-labelledby="upcoming-dates" className="mt-8 lg:mt-0">
       <h2 id="upcoming-dates" className="font-display text-2xl font-semibold text-dark-blue">Prossime date</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
         {events.map((event) => (
-          <li key={event.id} className="flex flex-col items-start gap-4 bg-white p-5">
+          <li key={event.id} className="flex flex-col items-start gap-4 rounded-2xl bg-white p-5">
             <EventDateLocation event={event} />
             <EventEntry event={event} />
             <Link
               href={`/calendario?mese=${monthKey(new Date(event.event_date))}#evento-${encodeURIComponent(event.id)}`}
-              className="text-sm font-semibold text-primary-blue underline underline-offset-4 hover:text-dark-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+              className="-my-3 py-3 font-sans text-sm font-semibold text-primary-blue underline underline-offset-4 hover:text-dark-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
             >
               Vedi nel calendario
             </Link>
@@ -63,6 +64,7 @@ export default async function SpettacoloPage({ params }: { params: Promise<{ slu
   const show = spettacoli.find((item) => item.id === slug);
   if (!show) notFound();
   const { subtitle, body } = splitShowDescription(show.description);
+  const paragraphs = body.split(/\n\s*\n/).filter(Boolean);
 
   return (
     <main>
@@ -74,14 +76,18 @@ export default async function SpettacoloPage({ params }: { params: Promise<{ slu
           { label: show.title },
         ]}
       />
-      <section className="site-container py-12 sm:py-16 lg:has-[#upcoming-dates]:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12">
-        {subtitle && <h3 className="font-display text-2xl font-semibold text-dark-blue sm:text-3xl lg:col-start-1 lg:row-start-1">{subtitle}</h3>}
-        <div className="mt-8 empty:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
-          <Suspense fallback={<p>Caricamento delle date...</p>}>
+      <section className="site-container py-12 sm:py-16 lg:has-[#upcoming-dates]:grid lg:has-[[data-dates-loading]]:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12">
+        {subtitle && <h2 className="font-display text-2xl font-semibold text-dark-blue sm:text-3xl lg:col-start-1 lg:row-start-1">{subtitle}</h2>}
+        <div className="empty:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <Suspense fallback={<ShowDatesSkeleton />}>
             <UpcomingDates show={show} />
           </Suspense>
         </div>
-        <div className="mt-8 whitespace-pre-line text-lg leading-relaxed text-slate-700 lg:col-start-1 lg:row-start-2">{body}</div>
+        <div className="mt-8 max-w-[68ch] space-y-5 text-pretty text-lg leading-relaxed text-slate-700 lg:col-start-1 lg:row-start-2">
+          {paragraphs.map((paragraph, index) => (
+            <p key={index} className="whitespace-pre-line">{paragraph}</p>
+          ))}
+        </div>
       </section>
     </main>
   );

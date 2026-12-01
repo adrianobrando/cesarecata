@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import CalendarEventScroll from "@/components/ui/CalendarEventScroll";
 import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
 import Hero from "@/components/ui/Hero";
+import { EventListSkeleton } from "@/components/ui/Skeleton";
 import { formatMonth, isCalendarMonth, monthKey, monthStartUtc, shiftMonth } from "@/lib/calendar-months";
 import { getSupabase } from "@/lib/supabase";
 import type { Event } from "@/types/database";
@@ -54,7 +55,7 @@ async function EventList({ months }: { months: string[] }) {
   return (
     <>
       {events.length === 0 && (
-        <p className="bg-white px-6 py-6 text-center text-lg text-dark-blue">
+        <p className="rounded-2xl bg-white px-6 py-6 text-center text-lg text-dark-blue text-pretty">
           Nessun evento in questo periodo. Usa le frecce per cercare in altri mesi.
         </p>
       )}
@@ -69,7 +70,7 @@ async function EventList({ months }: { months: string[] }) {
             <ul className="space-y-6">
               {monthEvents.map((event) => (
                 <li key={event.id} id={`evento-${event.id}`} className="scroll-mt-24">
-                  <article className="grid gap-4 overflow-hidden bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-6">
+                  <article className="grid gap-4 overflow-hidden rounded-2xl bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-6">
                     <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
                       {event.image_url && (
                         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-light-blue lg:aspect-square lg:w-24">
@@ -87,11 +88,11 @@ async function EventList({ months }: { months: string[] }) {
                         <h3 className="font-display text-xl font-semibold leading-tight text-dark-blue sm:text-2xl lg:text-xl">
                           {event.title}
                         </h3>
-                        <p className="mt-1 text-sm leading-snug text-slate-700 sm:text-base lg:text-sm">
+                        <p className="mt-1 text-pretty text-sm leading-snug text-slate-700 sm:text-base lg:text-sm">
                           {event.subtitle}
                         </p>
                         {event.performers && (
-                          <p className="mt-2 text-xs leading-snug text-slate-600 sm:text-sm">{event.performers}</p>
+                          <p className="mt-2 text-pretty text-sm leading-snug text-slate-600">{event.performers}</p>
                         )}
                       </div>
                     </div>
@@ -158,7 +159,7 @@ export default function CalendarioPage({ searchParams }: { searchParams: Promise
         subtitle="Scopri i prossimi appuntamenti"
       />
       <section aria-label="Prossimi spettacoli" className="site-container py-10 sm:py-14">
-        <Suspense fallback={<p>Caricamento degli eventi...</p>}>
+        <Suspense fallback={<EventListSkeleton />}>
           <CalendarContent searchParams={searchParams} />
         </Suspense>
       </section>

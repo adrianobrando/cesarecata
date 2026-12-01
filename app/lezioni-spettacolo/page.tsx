@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import ShowCarousel from "@/components/ui/ShowCarousel";
+import { ShowGridSkeleton } from "@/components/ui/Skeleton";
+import TitleText from "@/components/ui/TitleText";
 import { spettacoli } from "@/data/spettacoli";
 import { monthKey } from "@/lib/calendar-months";
 import { countShowDates, formatShowDates, getFirstShowDate, getShowDateCount } from "@/lib/show-dates";
@@ -59,7 +61,7 @@ async function ShowGrid() {
                     </Link>
                   )}
                   <div className="mt-auto flex flex-col justify-end pt-6">
-                    <h2 className="break-words font-display text-2xl font-semibold leading-tight">{show.title}</h2>
+                    <h2 className="break-words font-display text-2xl font-semibold leading-tight"><TitleText text={show.title} /></h2>
                     {subtitle && <p className="mt-2 text-sm font-medium leading-snug">{subtitle}</p>}
                   </div>
                   <Link
@@ -87,7 +89,7 @@ export default function LezioniSpettacoloPage() {
     <main>
       <Hero title="Lezioni-Spettacolo" />
       <section aria-label="Lezioni-Spettacolo" className="site-container pb-20 sm:pb-28">
-        <Suspense fallback={<p>Caricamento degli spettacoli...</p>}>
+        <Suspense fallback={<ShowGridSkeleton />}>
           <ShowGrid />
         </Suspense>
         <div className="mt-10 flex justify-center">

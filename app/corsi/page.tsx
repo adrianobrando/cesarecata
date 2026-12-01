@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
+import OpenDetailsOnHash from "@/components/ui/OpenDetailsOnHash";
 import { corsi } from "@/data/corsi";
+import { slugify } from "@/lib/utils";
 
 export default function CorsiPage() {
   return (
     <main>
+      <OpenDetailsOnHash />
       <Hero
         title="I corsi"
       />
@@ -38,6 +41,7 @@ export default function CorsiPage() {
             {corsi.map((corso, index) => (
               <details
                 key={corso.title}
+                id={slugify(corso.title)}
                 className="group scroll-mt-24 overflow-hidden rounded-xl border border-dark-blue/25 bg-white/70 transition-colors hover:border-dark-blue/50 open:bg-white motion-reduce:transition-none"
               >
                 <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 px-4 py-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-blue sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:px-6">
@@ -52,7 +56,12 @@ export default function CorsiPage() {
                     aria-level={3}
                     className="min-w-0 break-words font-display text-lg font-semibold leading-tight text-dark-blue sm:text-xl"
                   >
-                    {corso.title}
+                    <span className="block">{corso.title}</span>
+                    {corso.subtitle && (
+                      <span className="mt-1 block font-sans text-sm font-bold leading-snug text-primary-blue sm:text-base">
+                        {corso.subtitle}
+                      </span>
+                    )}
                   </span>
                   <span className="col-start-2 font-sans text-sm font-semibold text-dark-blue sm:col-start-auto">
                     Leggi il percorso
@@ -60,16 +69,11 @@ export default function CorsiPage() {
                 </summary>
 
                 <div className="border-t border-dark-blue/10 px-5 py-6 sm:px-7 sm:py-8">
-                  {(corso.subtitle || corso.audience) && (
+                  {corso.audience && (
                     <div className="mb-5">
-                      {corso.subtitle && (
-                        <p className="font-display text-xl text-dark-blue">{corso.subtitle}</p>
-                      )}
-                      {corso.audience && (
-                        <p className="mt-1 font-sans text-sm font-medium text-primary-blue">
-                          {corso.audience}
-                        </p>
-                      )}
+                      <p className="font-sans text-sm font-medium text-primary-blue">
+                        {corso.audience}
+                      </p>
                     </div>
                   )}
                   <div className="space-y-5 leading-relaxed text-slate-700">

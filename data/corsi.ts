@@ -33,7 +33,7 @@ export const corsi: Course[] = [
     ],
   },
   {
-    title: "Amici, prestatemi orecchio",
+    title: "Per un Bel Dire in Pubblico",
     subtitle: "Corso di Arte oratoria",
     paragraphs: [
       "Il corso è un’introduzione alle forme e alle tecniche di base del parlare in pubblico, con uno specifico focus sui temi correlati alla Psicologia della Comunicazione Interpersonale, dello Storytelling, e della retorica. I partecipanti sono invitati a un viaggio verso la scoperta dei motivi che rendono funzionale e piacevole un discorso di fronte a una platea. Nel percorso, verranno affrontati specialmente i difetti, le paure, le difficoltà del “prendere la parola”, al fine di comprendere come fare i conti con i propri limiti personali e caratteriali, migliorando la propria espressività. Obiettivo formativo del corso è rendere i partecipanti consapevoli del linguaggio che essi utilizzano in ambito lavorativo e interpersonale in contesti di relazioni interpersonali, al fine di migliorare le proprie capacità comunicative.",

@@ -49,7 +49,7 @@ Lo spettacolo racconta e ripercorre il mito arturiano di Lancillotto e Ginevra p
     description: `Lezione-spettacolo sul Giulio Cesare e l'arte della retorica
 
 Analizzando il capolavoro di William Shakespeare, la lezione-spettacolo, in cui si alternano i registri del teatro di narrazione, della filosofia e della stand-up comedy, racconta l'arte della retorica e il potere della parola, la bellezza del linguaggio e il suo potere ammaliante in grado di mutare la storia, attraverso uno dei momenti fondamentali della civiltà occidentale. La storia raccontata da Shakespeare viene ripercorsa per comprendere l’idea stessa di comunicazione e scambio interumano.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_prestatemiorecchio.webp",
   },
   {
     id: "orfeo-le-selkies-e-mi-nonnu",
@@ -74,7 +74,7 @@ I Sibillini sono culla di antichi e preziosi miti, dalla figura della Sibilla Ap
     description: `Lezione-spettacolo su Giacomo Leopardi.
 
 Lo spettacolo racconta in modo alternativo la vita e l’opera del poeta Giacomo Leopardi, presentandolo non come lo sfortunato gobbo di provincia che ci viene descritto da tanta tradizione, bensì come un supereroe del pensiero contemporaneo, un giovane ribelle che scelse la via disperata della letteratura per sfidare il mondo in nome della verità. Con un percorso che mescola l’ironia del cabaret e la divulgazione filosofica, il monologo alterna letture sceniche e storytelling, sottolineando il carattere veracemente “marchigiano” di Leopardi, tra vizi e virtù tipiche di questa terra e del suo parlato. Possono accompagnare lo spettacolo musiche originali eseguite dal vivo che sottolineano aspetti della filosofia e dell'esistenza del poeta marchigiano.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_cercasisilviadisperatamente.webp",
   },
   {
     id: "se-sei-perseo",
@@ -108,7 +108,7 @@ Attraverso un racconto della vita e della figura del poeta rock-star Jim Douglas
     description: `Lezione-spettacolo sulle Eroidi di Ovidio
 
 Un'attrice diventa, nel tempo sospeso della lezione-spettacolo, Fillide, Briseide, Laodamia, Fedra, ripercorrendo le parole, gli entusiasmi e i terrori delle immortali Heroides, le Lettere in distici elegiaci che Ovidio immaginò essere inviate da alcune eroine abbandonate ai rispettivi uomini lontani. Con un approccio devoto al testo latino, un'inedita traduzione- riscrittura trasforma le Lettere delle eroine ovidiane in affreschi-monologhi per portare sulla scena le scompaginanti tinte emotive del testo. Mescolando un recupero della cultura e della recitazione classiche con l'ironia della stand-up comedy, la lezione-spettacolo vede alternarsi recitazione, letture sceniche, musiche dal vivo e uno storytelling critico originale in cui gli spettatori sono accompagnati negli aspetti simbolici, filosofici e letterari del mito. Vengono così evocati archetipi profondi della psiche umana, quali l'amore e la mancanza, la rabbia e la tenerezza, affrescati stupendamente da Ovidio e ancora presenti prepotentemente nella società globale contemporanea`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_giurachesenzame.webp",
   },
   {
     id: "gangs-or-love",
@@ -116,7 +116,7 @@ Un'attrice diventa, nel tempo sospeso della lezione-spettacolo, Fillide, Briseid
     description: `Lezione-spettacolo su Romeo&Juliet e l'adolescenza
 
 Alternando uno storytelling critico e letture sceniche, la lezione-spettacolo propone al pubblico un viaggio interattivo nei significati letterari e filosofici di Romeo e Giulietta di William Shakespeare, raccontando altresì la genesi e le fonti che sono alla base della tragedia del Bardo. Con rimandi comparativi ad altri miti di amore infranto e totalizzante, la lezione spettacolo prende in esame i vari personaggi del copione e il loro profilo psicologico, per offrire una visione d'insieme dell'opera in riferimento al lettore/spettatore odierno. Nella lezione-spettacolo si alternano registri differenti, in un mescolarsi di divulgazione umanistica e ironia da stand-up comedy. La lezione-spettacolo prevede la presenza in scena di un attore-storyteller e di un'attrice. I dialoghi sono proposti sia in lingua originale inglese che in traduzione originale italiana.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_gangsorlove.webp",
   },
   {
     id: "pasticci-di-puck",
@@ -124,7 +124,7 @@ Alternando uno storytelling critico e letture sceniche, la lezione-spettacolo pr
     description: `Lezione-spettacolo su Shakespeare e la follie d'amore
 
 Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_paticcipuck.webp",
   },
   {
     id: "la-vuota-corona",
@@ -156,7 +156,7 @@ Partendo dai significati mistici, letterari e simbolici del Cantico di Frate Sol
     description: `Lezione-spettacolo su Dylan Thomas
 
 Il leggendario poeta gallese Dylan Thomas viene raccontato in questo spettacolo ripercorrendo il tumultuoso e romantico amore che lo legò all’attrice, ballerina e pittrice Caitlin MacNamara. Attraverso gli occhi di Caitlin, moglie di Dylan Thomas sino alla prematura morte dello scrittore, il pubblico incontra la genialità visionaria di questo poeta sconvolgente, la cui vita fu segnata dagli eccessi e dall’alcool e i cui versi magici sono stati in grado di ispirare generazioni di artisti, fino ed oltre Bob Dylan. Lettere originali di Dylan e Caitlin, poesie in italiano e inglese, storytelling e analisi critica si alternano agilmente nello spettacolo, accompagnato da musiche della tradizione celtica. Un attore-narratore, un’attrice e una musicista danno vita alla scena`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_controilmoriredellaluce.webp",
   },
   {
     id: "l-importanza-di-essere-wild-e",
@@ -164,7 +164,7 @@ Il leggendario poeta gallese Dylan Thomas viene raccontato in questo spettacolo 
     description: `Lezione-spettacolo su Oscar Wilde
 
 La lezione-spettacolo racconta la vita e l'opera di Oscar Wilde soffermandosi, in modo particolare, sulla vicenda del suo processo e sul portato culturale di tale vicen da. La narrazione si svolge in un alternarsi di letture sceniche, storytelling critico e una musica originale realizzata con strumenti etnici irlandesi. Nel racconto gli spet tatori sono invitati a un incontro con la personalità e lo stile letterario di Wilde, alla scoperta dei significati più profondi e toccanti dei suoi scritti.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_importanzadiesserewilde.webp",
   },
   {
     id: "la-vita-invisibile",
@@ -197,7 +197,7 @@ La Lezione-spettacolo racconta le vite di Arthur Rimbaud e di Edith Piaf, mescol
     description: `Lezione-spettacolo su Mary e Percy Shelley.
 
 Attraverso un racconto della vita della sua autrice, Mary Shelley, e del grande amore della sua vita, il poeta ribelle Percy Bysshe, lo spettacolo racconta la genesi, i significati simbolici e filosofici del romanzo di Frankenstein, immaginato e composto dalla scrittrice quando era una ragazza giovanissima. Letture drammatizzate, musiche originali e uno storytelling criticano guidano il lettore tra i misteri e la bellezza di uno dei grandi classici della letteratura europea, per un'immersione coinvolgente nello spirito e nell'età del Romanticismo letterario`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_frankensteininlove.webp",
   },
   {
     id: "la-geniale-cortigiana",
@@ -227,7 +227,7 @@ Lo spettacolo racconta la vita avventurosa e l'affascinante filosofia di Giordan
     id: "lezione-spettacolo-su-heidegger-e-il-nazismo-esoterico",
     title: "Lezione-spettacolo su Heidegger e il Nazismo esoterico",
     description: `Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_workinprogress.jpg",
   },
   {
     id: "per-profondersi-in-un-bacio",
@@ -235,7 +235,7 @@ Lo spettacolo racconta la vita avventurosa e l'affascinante filosofia di Giordan
     description: `Lezione-spettacolo su Hölderlin e Keats
 
 Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_workinprogress.jpg",
   },
   {
     id: "ma-tu-sei-la-pianta",
@@ -243,7 +243,7 @@ Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo
     description: `Lezione-spettacolo sulla mistica di Maria di Nazareth
 
 Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_matuseilapianta.webp",
   },
   {
     id: "mai-figli-per-questo-mondo",
@@ -251,6 +251,14 @@ Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo
     description: `Lezione-spettacolo sui Catari, Peter Pan e l'antinatalismo
 
 Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.`,
-    image: "/images/spettacolo-placeholder.svg",
+    image: "/images/ls_workinprogress.jpg",
+  },
+  {
+    id: "per-salvare-la-contea",
+    title: "Per salvare la Contea",
+    description: `Lezione-spettacolo su Tolkien
+
+Un viaggio tra i simboli e significati nascosti de Il Signore degli Anelli, opera epica e cavalleresca della modernità in cui il pellegrinaggio di Frodo e dei suoi compagni tenta di preservare il valore mistico e sacro del vivere nella Contea.`,
+    image: "/images/ls_persalvarelacontea.webp",
   },
 ];

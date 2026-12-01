@@ -39,10 +39,10 @@ export function EventDateLocation({
   compact?: boolean;
 }) {
   return (
-    <div className={`flex flex-wrap gap-x-5 gap-y-2 ${compact ? "text-xs sm:text-sm lg:flex-col lg:items-start lg:gap-2" : "text-sm"} font-semibold text-primary-blue`}>
+    <div className={`flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm ${compact ? "lg:flex-col lg:items-start lg:gap-2" : ""} font-semibold text-primary-blue`}>
       <span className="inline-flex items-center gap-2">
         <CalendarIcon compact={compact} />
-        <time dateTime={event.event_date}>{formatDate(event.event_date)}</time>
+        <time dateTime={event.event_date} className="tabular-nums">{formatDate(event.event_date)}</time>
       </span>
       {event.location && (
         <span className="inline-flex items-center gap-2">
@@ -63,7 +63,7 @@ export function EventEntry({
 }) {
   if (event.entry_type === "libero") {
     return (
-      <span className={`inline-flex items-center gap-2 rounded-full bg-green-100 font-semibold text-green-800 ${compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}>
+      <span className={`inline-flex items-center gap-2 rounded-full bg-green-100 font-sans text-sm font-semibold text-green-800 ${compact ? "px-3 py-1.5" : "px-4 py-2"}`}>
         <TicketIcon compact={compact} /> Ingresso Libero
       </span>
     );
@@ -78,7 +78,7 @@ export function EventEntry({
   }
 
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full bg-light-blue font-semibold text-primary-blue ${compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}>
+    <span className={`inline-flex items-center gap-2 rounded-full bg-light-blue font-sans text-sm font-semibold text-primary-blue ${compact ? "px-3 py-1.5" : "px-4 py-2"}`}>
       <TicketIcon compact={compact} /> Ingresso a pagamento
     </span>
   );

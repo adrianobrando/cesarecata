@@ -9,7 +9,7 @@ test("l'archivio conserva tutti i testi, incluso lo spettacolo non numerato", as
   const normalize = (text) => text.replace(/\s+/g, " ").trim();
   const placeholder = "Descrizione in arrivo. Contattaci per maggiori informazioni su questo spettacolo.";
   const missing = new Set([13, 15, 25, 26, 27, 28]);
-  assert.equal(spettacoli.length, 30);
+  assert.equal(spettacoli.length, 31);
   assert.equal(entries.length, spettacoli.length);
   assert.equal(new Set(spettacoli.map((show) => show.id)).size, spettacoli.length);
   spettacoli.forEach((show, index) => {
@@ -34,20 +34,33 @@ test("le immagini disponibili sono associate agli spettacoli corretti", async ()
     "se-giasone-fosse-rimasto-single": "ls_giasonefosserimastosingle.webp",
     "shakespeare-juke-box": "ls_shakspearejukebox.webp",
     "ginevra-ne-vale-la-pena": "ls_ginevranevalelapena.webp",
+    "prestatemi-orecchio": "ls_prestatemiorecchio.webp",
     "orfeo-le-selkies-e-mi-nonnu": "ls_orfeo.webp",
     "fate-caprine-cavalieri-erranti": "ls_fatecaprineecavalierierranti.webp",
+    "cercasi-silvia-disperatamente": "ls_cercasisilviadisperatamente.webp",
     "se-sei-perseo": "ls_seseiperseo.webp",
     "il-labirinto-e-l-abbandono": "ls_labirintoeabbandono.webp",
     "l-urlo-della-farfalla": "ls_urlodellafarfalla.webp",
+    "giura-che-senza-me-mai-piu-godrai": "ls_giurachesenzame.webp",
+    "gangs-or-love": "ls_gangsorlove.webp",
+    "pasticci-di-puck": "ls_paticcipuck.webp",
     "la-vuota-corona": "ls_lavuotacorona.webp",
     "le-streghe-e-il-destino": "ls_stregheedestino.webp",
     "tue-so-le-laudi": "ls_tuesolelaudi.webp",
+    "contro-il-morire-della-luce": "ls_controilmoriredellaluce.webp",
+    "l-importanza-di-essere-wild-e": "ls_importanzadiesserewilde.webp",
     "la-vita-invisibile": "ls_irlandaevitainvisibile.webp",
     "la-musa-nel-bicchiere": "ls_lamusanelbicchiere.webp",
     "rien-de-rien": "ls_rienderien.webp",
+    "frankenstein-love": "ls_frankensteininlove.webp",
     "la-geniale-cortigiana": "ls_lagenialecortigiana.webp",
     "in-terribile-stato": "ls_interribilestato.webp",
     "io-dico-dio-tutto-infinito": "ls_iodicodiotuttoinfinito.webp",
+    "ma-tu-sei-la-pianta": "ls_matuseilapianta.webp",
+    "per-salvare-la-contea": "ls_persalvarelacontea.webp",
+    "lezione-spettacolo-su-heidegger-e-il-nazismo-esoterico": "ls_workinprogress.jpg",
+    "per-profondersi-in-un-bacio": "ls_workinprogress.jpg",
+    "mai-figli-per-questo-mondo": "ls_workinprogress.jpg",
   };
   for (const show of spettacoli) {
     const expected = images[show.id] ?? "spettacolo-placeholder.svg";
