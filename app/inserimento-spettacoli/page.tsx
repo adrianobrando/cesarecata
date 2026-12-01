@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Papa from "papaparse";
 import readXlsxFile from "read-excel-file";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { parseEventRows, showOptions } from "@/lib/event-import";
@@ -285,7 +286,7 @@ export default function InserimentoSpettacoli() {
       ) : (
         <>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-2xl text-dark-blue">{editingId ? "Modifica evento" : "Nuovo evento"}</h2>
+            <AnimatedText as="h2" className="text-2xl text-dark-blue">{editingId ? "Modifica evento" : "Nuovo evento"}</AnimatedText>
             <Button variant="secondary" disabled={busy} aria-expanded={importOpen} aria-controls="import-date" onClick={() => {
               setImportOpen(!importOpen);
               setImportFile(null);
@@ -374,7 +375,7 @@ export default function InserimentoSpettacoli() {
             </fieldset>
           </form>
           <section className="mt-12" aria-labelledby="events-title">
-            <h2 id="events-title" className="mb-4 text-2xl text-dark-blue">Eventi esistenti</h2>
+            <AnimatedText as="h2" id="events-title" className="mb-4 text-2xl text-dark-blue">Eventi esistenti</AnimatedText>
             {events === null ? <p>Eventi non disponibili. Ricarica la pagina per riprovare.</p> : events.length === 0 ? <p>Nessun evento presente.</p> : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left">

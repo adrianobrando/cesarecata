@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import ShowCarousel from "@/components/ui/ShowCarousel";
@@ -62,7 +63,7 @@ async function ShowGrid() {
                     </Link>
                   )}
                   <div className="mt-auto flex flex-col justify-end pt-6">
-                    <h2 className="break-words font-display text-2xl font-semibold leading-tight"><TitleText text={show.title} /></h2>
+                    <AnimatedText as="h2" className="break-words font-display text-2xl font-semibold leading-tight"><TitleText text={show.title} /></AnimatedText>
                     {subtitle && <p className="mt-2 text-sm font-medium leading-snug">{subtitle}</p>}
                   </div>
                   <Link

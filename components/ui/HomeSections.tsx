@@ -1,4 +1,9 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { libri } from "@/data/libri";
+import AnimatedText from "./AnimatedText";
 import Button from "./Button";
 
 const programs = [
@@ -19,6 +24,8 @@ const programs = [
 ];
 
 export default function HomeSections() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <>
       <section
@@ -27,9 +34,9 @@ export default function HomeSections() {
         className="site-container grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20"
       >
         <div className="lg:order-2">
-          <h2 id="home-bio-title" className="font-display text-4xl font-normal text-dark-blue sm:text-5xl">
+          <AnimatedText as="h2" id="home-bio-title" className="font-display text-4xl font-normal text-dark-blue sm:text-5xl">
             Bio
-          </h2>
+          </AnimatedText>
           <p className="mt-4 leading-relaxed text-slate-700">
             Cesare Catà (Porto San Giorgio, 1981) è un filosofo e uno storyteller teatrale. Come
             una specie di trobadore del nuovo millennio, si esibisce in lezioni-spettacolo in cui
@@ -76,9 +83,9 @@ export default function HomeSections() {
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-dark-blue via-dark-blue/85 to-transparent" />
           <div className="relative mx-auto flex min-h-[32rem] max-w-4xl flex-col items-start justify-end px-6 pb-12 pt-16 text-left text-white sm:min-h-[36rem] sm:items-center sm:text-center">
-            <h2 id="home-shows-title" className="font-display text-4xl font-normal sm:text-5xl">
+            <AnimatedText as="h2" id="home-shows-title" className="font-display text-4xl font-normal sm:text-5xl">
               Lezioni-Spettacolo
-            </h2>
+            </AnimatedText>
             <p className="mt-4 text-lg leading-relaxed sm:text-xl">
               Come un trobadore contemporaneo, Cesare Catà intreccia filosofia, letture teatrali,
               psicologia archetipica e stand-up comedy per raccontare antiche storie sempre nuove,
@@ -115,9 +122,9 @@ export default function HomeSections() {
               className="absolute inset-0 bg-gradient-to-t from-dark-blue via-dark-blue/85 to-transparent"
             />
             <div className="relative p-6 text-white sm:p-8">
-              <h2 className="font-display text-3xl font-normal sm:text-4xl">
+              <AnimatedText as="h2" className="font-display text-3xl font-normal sm:text-4xl">
                 {title}
-              </h2>
+              </AnimatedText>
               <p className="mt-3 leading-relaxed">{description}</p>
               <Button
                 href={href}
@@ -132,18 +139,42 @@ export default function HomeSections() {
       </section>
 
       <section aria-labelledby="home-books-title" className="site-container pb-20 pt-4 sm:pb-28 sm:pt-6">
-        <div className="overflow-hidden rounded-2xl bg-dark-blue">
-          <div className="mx-auto flex min-h-[24rem] max-w-4xl flex-col items-start justify-center px-6 py-12 text-left text-white sm:min-h-[28rem] sm:items-center sm:text-center">
-            <h2 id="home-books-title" className="font-display text-4xl font-normal sm:text-5xl">
+        <div className="grid items-center gap-4 rounded-2xl bg-light-blue px-6 py-6 sm:px-8 sm:py-10 md:grid-cols-2 md:gap-8">
+          <div className="order-last md:order-2">
+            <AnimatedText as="h2" id="home-books-title" className="font-display text-4xl font-normal text-dark-blue sm:text-5xl">
               Libri e Scritti
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed sm:text-xl">
+            </AnimatedText>
+            <p className="mt-4 text-lg leading-relaxed text-slate-700 sm:text-xl">
               Tra filosofia, letteratura e miti, libri e scritti diventano un invito a esplorare
               storie, idee e mondi incantati.
             </p>
-            <Button href="/libri-e-scritti" variant="inverse" className="mt-8">
+            <Button href="/libri-e-scritti" variant="primary" className="mt-8">
               Scopri libri e scritti
             </Button>
+          </div>
+          <div className="order-first min-w-0 px-4 sm:px-8 md:order-1">
+            <div className="relative flex h-[220px] items-center [perspective:1000px] sm:h-[280px] md:h-[340px]">
+              {libri.slice(0, 5).map((libro, index) => (
+                <motion.div
+                  key={libro.id}
+                  className="absolute aspect-[2/3] w-[34%] max-w-[190px] rounded-xl shadow-2xl motion-reduce:!opacity-100 motion-reduce:![transform:rotateY(-15deg)]"
+                  style={{ left: `${3 + index * 15}%`, zIndex: 5 - index }}
+                  initial={reduceMotion ? false : { opacity: 0, x: -50, rotateY: -30 }}
+                  animate={reduceMotion ? { opacity: 1, x: 0, rotateY: -15 } : undefined}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, x: 0, rotateY: -15 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
+                >
+                  <Image
+                    src={libro.image}
+                    alt={libro.title}
+                    fill
+                    sizes="(min-width: 1280px) 190px, (min-width: 768px) 17vw, 34vw"
+                    className="rounded-xl object-cover"
+                  />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

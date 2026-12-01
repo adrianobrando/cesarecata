@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
 import { monthKey } from "@/lib/calendar-months";
@@ -36,9 +37,9 @@ export default async function HomeUpcomingEvents() {
   return (
     <section aria-labelledby="home-events-title" className="site-container py-12 sm:py-16">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <h2 id="home-events-title" className="font-display text-4xl font-normal text-dark-blue sm:text-5xl">
+        <AnimatedText as="h2" id="home-events-title" className="font-display text-4xl font-normal text-dark-blue sm:text-5xl">
           Prossimi eventi
-        </h2>
+        </AnimatedText>
         <Button href="/calendario" variant="secondary">Scopri il calendario</Button>
       </div>
       {events === null ? (

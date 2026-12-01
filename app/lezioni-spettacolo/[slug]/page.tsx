@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import AnimatedText from "@/components/ui/AnimatedText";
 import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
 import Hero from "@/components/ui/Hero";
 import { ShowDatesSkeleton } from "@/components/ui/Skeleton";
@@ -42,7 +43,7 @@ async function UpcomingDates({ show }: { show: Spettacolo }) {
 
   return (
     <section aria-labelledby="upcoming-dates" className="mt-8 lg:mt-0">
-      <h2 id="upcoming-dates" className="font-display text-2xl font-semibold text-dark-blue">Prossime date</h2>
+      <AnimatedText as="h2" id="upcoming-dates" className="font-display text-2xl font-semibold text-dark-blue">Prossime date</AnimatedText>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
         {events.map((event) => (
           <li key={event.id} className="flex flex-col items-start gap-4 rounded-2xl bg-white p-5">
@@ -92,7 +93,7 @@ export default async function SpettacoloPage({ params }: { params: Promise<{ slu
         ]}
       />
       <section className="site-container py-12 sm:py-16 lg:has-[#upcoming-dates]:grid lg:has-[[data-dates-loading]]:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12">
-        {subtitle && <h2 className="font-display text-2xl font-semibold text-dark-blue sm:text-3xl lg:col-start-1 lg:row-start-1">{subtitle}</h2>}
+        {subtitle && <AnimatedText as="h2" className="font-display text-2xl font-semibold text-dark-blue sm:text-3xl lg:col-start-1 lg:row-start-1">{subtitle}</AnimatedText>}
         <div className="empty:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <Suspense fallback={<ShowDatesSkeleton />}>
             <UpcomingDates show={show} />

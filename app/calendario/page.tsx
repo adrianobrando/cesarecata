@@ -3,6 +3,7 @@ export const runtime = 'edge';
 import Image from "next/image";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import CalendarEventScroll from "@/components/ui/CalendarEventScroll";
 import { EventDateLocation, EventEntry } from "@/components/ui/EventDetails";
@@ -62,9 +63,9 @@ async function EventList({ months }: { months: string[] }) {
       )}
       {Array.from(groupedEvents, ([month, monthEvents]) => (
         <section key={month} aria-labelledby={`mese-${month}`} className="mt-10">
-          <h2 id={`mese-${month}`} className="mb-6 font-display text-3xl font-semibold text-dark-blue">
+          <AnimatedText as="h2" id={`mese-${month}`} className="mb-6 font-display text-3xl font-semibold text-dark-blue">
             {formatMonth(month)}
-          </h2>
+          </AnimatedText>
           {monthEvents.length === 0 ? (
             <p className="text-slate-700">Nessun evento in programma per questo mese</p>
           ) : (

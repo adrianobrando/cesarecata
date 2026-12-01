@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Libro } from "@/data/libri";
 import { BOOKS_PER_COLUMN, getBookCarouselPageCount } from "@/lib/book-carousel";
+import AnimatedText from "./AnimatedText";
 import Button from "./Button";
 import ExpandableText from "./ExpandableText";
 
@@ -102,9 +103,9 @@ export default function BooksCarousel({ books }: { books: Libro[] }) {
                   />
                 </div>
                 <div className="flex w-full min-w-0 flex-1 flex-col items-start justify-center md:w-auto">
-                  <h2 className="font-display text-lg font-normal leading-tight text-dark-blue">
+                  <AnimatedText as="h2" className="font-display text-lg font-normal leading-tight text-dark-blue">
                     {libro.title}
-                  </h2>
+                  </AnimatedText>
                   <p className="mt-2 text-sm font-medium text-slate-600">
                     {libro.editor} · {libro.year}
                   </p>

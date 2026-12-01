@@ -2,6 +2,7 @@ export const runtime = 'edge';
 
 import Link from "next/link";
 import { Suspense } from "react";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { SearchResultsSkeleton } from "@/components/ui/Skeleton";
@@ -90,7 +91,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
         },
       ].filter(({ items }) => items.length > 0).map(({ title, items }) => (
         <section key={title}>
-          <h2 className="font-display text-2xl font-semibold text-dark-blue">{title}</h2>
+          <AnimatedText as="h2" className="font-display text-2xl font-semibold text-dark-blue">{title}</AnimatedText>
           <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <li key={item.id}>

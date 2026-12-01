@@ -1,3 +1,4 @@
+import AnimatedText from "./AnimatedText";
 import Breadcrumb, { type BreadcrumbItem } from "./Breadcrumb";
 import Button from "./Button";
 import HeroVideo from "./HeroVideo";
@@ -41,9 +42,9 @@ export default function Hero({ title, subtitle, breadcrumbs, home = false, video
         <div aria-hidden="true" className="hero-background absolute inset-0" />
       )}
       <div className="site-container relative text-white">
-        <h1 className={`font-display font-normal leading-[1.05] ${home ? "max-w-4xl text-5xl sm:text-6xl lg:text-7xl" : "text-5xl sm:text-6xl lg:text-7xl"}`}>
+        <AnimatedText as="h1" className={`font-display font-normal leading-[1.05] ${home ? "max-w-4xl text-5xl sm:text-6xl lg:text-7xl" : "text-5xl sm:text-6xl lg:text-7xl"}`}>
           <TitleText text={title} />
-        </h1>
+        </AnimatedText>
         {breadcrumbItems.length > 0 && <Breadcrumb items={breadcrumbItems} />}
         {subtitle && (
           <p className="mt-6 max-w-3xl text-pretty text-xl font-normal leading-relaxed sm:text-2xl">

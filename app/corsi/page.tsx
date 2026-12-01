@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import OpenDetailsOnHash from "@/components/ui/OpenDetailsOnHash";
@@ -42,9 +43,9 @@ export default function CorsiPage() {
         </div>
 
         <section aria-labelledby="corsi-title" className="mt-10 sm:mt-12">
-          <h2 id="corsi-title" className="font-display text-2xl text-dark-blue sm:text-3xl">
+          <AnimatedText as="h2" id="corsi-title" className="font-display text-2xl text-dark-blue sm:text-3xl">
             I percorsi proposti
-          </h2>
+          </AnimatedText>
           <div className="mt-6 space-y-3">
             {corsi.map((corso, index) => (
               <details

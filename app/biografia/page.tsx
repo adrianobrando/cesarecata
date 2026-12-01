@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { libri } from "@/data/libri";
@@ -27,9 +28,9 @@ export default function BiografiaPage() {
       <section className="site-container pb-20 sm:pb-28">
         <div className="divide-y divide-dark-blue/15">
           <section aria-labelledby="profilo-title" className={sectionClassName}>
-            <h2 id="profilo-title" className="font-display text-3xl font-semibold text-dark-blue">
+            <AnimatedText as="h2" id="profilo-title" className="font-display text-3xl font-semibold text-dark-blue">
               Filosofo e performer teatrale
-            </h2>
+            </AnimatedText>
             <div className="mt-5 space-y-5 lg:mt-0">
               <p className="max-w-[68ch] text-pretty text-xl leading-relaxed text-slate-700">
                 Cesare Catà è nato a Porto San Giorgio tra il 2 e il 3 agosto del 1981. Come una
@@ -56,9 +57,9 @@ export default function BiografiaPage() {
           </section>
 
           <section aria-labelledby="formazione-title" className={sectionClassName}>
-            <h2 id="formazione-title" className="font-display text-3xl font-semibold text-dark-blue">
+            <AnimatedText as="h2" id="formazione-title" className="font-display text-3xl font-semibold text-dark-blue">
               Formazione e ricerca
-            </h2>
+            </AnimatedText>
             <div className="mt-5 space-y-5 lg:mt-0">
               <p className={paragraphClassName}>
                 Dopo il Liceo Classico e l’università, si è formato nel Laboratorio di letteratura
@@ -83,9 +84,9 @@ export default function BiografiaPage() {
           </section>
 
           <section aria-labelledby="irlanda-title" className={sectionClassName}>
-            <h2 id="irlanda-title" className="font-display text-3xl font-semibold text-dark-blue">
+            <AnimatedText as="h2" id="irlanda-title" className="font-display text-3xl font-semibold text-dark-blue">
               Irlanda e viaggi letterari
-            </h2>
+            </AnimatedText>
             <div className="mt-5 space-y-5 lg:mt-0">
               <p className={paragraphClassName}>
                 Dalla fine degli anni Novanta ha trascorso vari periodi nell’Isola d’Irlanda,
@@ -101,9 +102,9 @@ export default function BiografiaPage() {
           </section>
 
           <section aria-labelledby="insegnamento-title" className={sectionClassName}>
-            <h2 id="insegnamento-title" className="font-display text-3xl font-semibold text-dark-blue">
+            <AnimatedText as="h2" id="insegnamento-title" className="font-display text-3xl font-semibold text-dark-blue">
               Insegnamento e formazione
-            </h2>
+            </AnimatedText>
             <div className="mt-5 space-y-5 lg:mt-0">
               <p className={paragraphClassName}>
                 Ha tenuto corsi universitari come Professore a contratto presso la Facoltà di
@@ -122,9 +123,9 @@ export default function BiografiaPage() {
       </section>
       <section aria-labelledby="pubblicazioni-title" className="bg-light-blue py-16 sm:py-20">
         <div className="site-container">
-          <h2 id="pubblicazioni-title" className="font-display text-3xl font-semibold text-dark-blue sm:text-4xl">
+          <AnimatedText as="h2" id="pubblicazioni-title" className="font-display text-3xl font-semibold text-dark-blue sm:text-4xl">
             Ultime pubblicazioni
-          </h2>
+          </AnimatedText>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {pubblicazioniRecenti.map((libro) => (
               <li key={libro.id}>

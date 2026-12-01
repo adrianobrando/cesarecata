@@ -1,3 +1,4 @@
+import AnimatedText from "@/components/ui/AnimatedText";
 import BooksCarousel from "@/components/ui/BooksCarousel";
 import Hero from "@/components/ui/Hero";
 import { libri } from "@/data/libri";
@@ -91,7 +92,7 @@ function PublicationSection({ title, items, visibleCount }: PublicationSectionPr
 
   return (
     <article className="flex h-full flex-col rounded-2xl bg-white p-6 sm:p-8">
-      <h2 className="font-display text-3xl font-normal text-dark-blue">{title}</h2>
+      <AnimatedText as="h2" className="font-display text-3xl font-normal text-dark-blue">{title}</AnimatedText>
       <ol className="mt-5 list-decimal space-y-3 pl-5 text-slate-700">
         {visibleItems.map((item) => (
           <li key={typeof item === "string" ? item : item.text}>{renderItem(item)}</li>

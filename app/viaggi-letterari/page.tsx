@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import Hero from "@/components/ui/Hero";
 import { viaggi } from "@/data/viaggi";
@@ -31,9 +32,9 @@ export default function ViaggiLetterariPage() {
             className="aspect-[3/2] w-full object-cover"
           />
           <div>
-            <h2 className="font-display text-3xl text-dark-blue sm:text-4xl">
+            <AnimatedText as="h2" className="font-display text-3xl text-dark-blue sm:text-4xl">
               La letteratura, chiave di un luogo
-            </h2>
+            </AnimatedText>
             <p className="mt-5 leading-relaxed text-slate-700">
               La letteratura è una chiave per conoscere lo spirito più autentico di un luogo,
               l’essenziale genius loci di una terra. I racconti di Cesare Catà partono dalle
@@ -48,12 +49,13 @@ export default function ViaggiLetterariPage() {
         </div>
 
         <section aria-labelledby="itinerari-title" className="mt-16 sm:mt-20">
-          <h2
+          <AnimatedText
+            as="h2"
             id="itinerari-title"
             className="font-display text-3xl text-dark-blue sm:text-4xl"
           >
             I percorsi proposti
-          </h2>
+          </AnimatedText>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {viaggi.map((viaggio) => (
               <li key={viaggio.title} id={slugify(viaggio.title)} className="scroll-mt-24">

@@ -26,9 +26,9 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const classes = [
-    "inline-flex min-h-11 items-center justify-center rounded-full border px-7 py-3 font-sans text-base font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex min-h-11 items-center justify-center rounded-full border px-7 py-3 font-sans text-base font-medium transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-md active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2",
     variantClasses[variant],
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none disabled:active:scale-100",
     className,
   ].join(" ");
 
