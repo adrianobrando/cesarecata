@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} | Sito ufficiale`, template: `%s | ${SITE_NAME}` },
   description:
     "Il sito ufficiale di Cesare Catà: libri, lezioni-spettacolo, corsi e viaggi letterari tra filosofia, poesia e Shakespeare.",
+  icons: { icon: "/images/favicon-ce.png" },
   robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
