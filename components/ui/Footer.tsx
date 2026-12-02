@@ -25,7 +25,6 @@ const columns = [
     action: <WhatsAppButton />,
     links: [
       { label: "Contatti", href: "/contatti" },
-      { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
 ];
@@ -75,6 +74,26 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+            </ul>
+            <ul aria-label="Informative" className="mt-4 flex flex-wrap gap-3">
+              <li>
+                <a
+                  href="https://www.iubenda.com/privacy-policy/60545071"
+                  className="iubenda-white iubenda-noiframe iubenda-embed"
+                  title="Privacy Policy"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.iubenda.com/privacy-policy/60545071/cookie-policy"
+                  className="iubenda-white iubenda-noiframe iubenda-embed"
+                  title="Cookie Policy"
+                >
+                  Cookie Policy
+                </a>
+              </li>
             </ul>
           </div>
           {columns.map(({ title, links, action }) => {

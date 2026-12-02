@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
-import CookieBanner from "../components/ui/CookieBanner";
+import Script from "next/script";
 import Footer from "../components/ui/Footer";
 import Header from "../components/ui/Header";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, robotsMetadata } from "@/lib/site";
@@ -42,6 +42,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="it">
+      <head>
+        {/* Iubenda richiede l'esecuzione sincrona prima degli altri script. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://embeds.iubenda.com/widgets/37ef730b-9d89-494e-a3bf-07d39c229898.js" />
+      </head>
       <body className={`${fraunces.variable} ${dmSans.variable}`}>
         <a
           href="#contenuto"
@@ -54,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <Footer />
-        <CookieBanner />
+        <Script src="https://cdn.iubenda.com/iubenda.js" strategy="afterInteractive" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

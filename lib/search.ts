@@ -16,7 +16,6 @@ export function courseSearchEntries(courses: typeof corsi) {
       excerpt: course.paragraphs[0] ?? "",
       description: [
         course.subtitle,
-        course.audience,
         ...course.paragraphs,
         ...(course.sections ?? []).flatMap((section) => [
           section.title,

@@ -131,6 +131,12 @@ segnalato dal browser viene usata solo l'immagine.
 sono segnaposto senza collegamenti finché non vengono forniti gli indirizzi.
 I link di navigazione indicano percorsi previsti, alcune delle cui pagine devono
 ancora essere create. L'header e la pagina contatti rimandano al canale WhatsApp ufficiale.
+La Privacy Policy e la Cookie Policy sono gestite su Iubenda: il footer usa i
+relativi badge e `/privacy-policy` contiene collegamenti diretti a entrambe.
+Privacy Controls and Cookie Solution di Iubenda è caricato nell'head e gestisce
+il banner e le preferenze; le scelte del precedente banner locale non sono
+trasferite a Iubenda. La comparsa del banner dipende dalla configurazione
+Iubenda.
 La pagina `/libri-e-scritti` mostra i libri in `data/libri.ts`, con descrizioni
 espandibili e immagini provvisorie. I link di acquisto sono segnaposto (`#`).
 La ricerca copre spettacoli, libri, corsi e viaggi letterari e collega ogni
