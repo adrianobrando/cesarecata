@@ -16,16 +16,20 @@ const videos = [
     title: "Nausicaa e gli amori non sincronizzati. Cesare Catà racconta l'Odissea",
   },
   {
-    id: "2iQgqgLNY4E",
-    title: "Popsophia 2022 - Baci, Cigni, Addii: amore e tempi perduti",
-  },
-  {
     id: "DApSOqswtj0",
     title: "L'Urlo della Farfalla: Jim Morrison e il mito di Dioniso",
   },
   {
-    id: "BKUNdm7M7sE",
-    title: "Shakespeare On the Beach - Sogno di una notte di mezza estate",
+    id: "0gcML5g5YJ8",
+    title: "Cesare Catà racconta l'Odissea. Un viaggio nel poema attraverso i locali marchigiani",
+  },
+  {
+    id: "-EAjm1nLxDg",
+    title: "La forza magica delle storie. | Cesare Catà | TEDxFermo",
+  },
+  {
+    id: "yAXzcXObSws",
+    title: "Shakespeare On The Beach 2023 - Lezione-spettacolo su Il Mercante di Venezia di Cesare Catà",
   },
 ];
 
@@ -89,18 +93,16 @@ export default function HomeVideos() {
         role="region"
         aria-label="Video: scorri orizzontalmente su dispositivi mobili"
         tabIndex={0}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
       >
-        {videos.map((video, index) => (
+        {videos.map((video) => (
           <article
             key={video.id}
-            className={`relative min-h-[200px] w-[calc(100%-2rem)] min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl bg-dark-blue lg:w-full ${
-              index === 0 ? "aspect-video lg:col-span-2 lg:row-span-2 lg:aspect-auto" : "aspect-video"
-            }`}
+            className="relative aspect-video min-h-[200px] w-[calc(100%-2rem)] min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl bg-dark-blue lg:w-full"
           >
             {playingId === video.id ? (
               <>
@@ -135,7 +137,7 @@ export default function HomeVideos() {
                   alt=""
                   fill
                   unoptimized
-                  sizes={index === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   className="rounded-none object-cover"
                 />
                 <span aria-hidden="true" className="absolute inset-0 bg-dark-blue/20" />

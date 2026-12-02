@@ -14,19 +14,16 @@ export default function HeroVideo({ src, poster }: HeroVideoProps) {
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
 
-  // Su schermi piccoli, con risparmio dati o movimento ridotto resta solo il poster:
+  // Con risparmio dati o movimento ridotto resta solo il poster:
   // il video non viene scaricato.
   useEffect(() => {
-    const smallScreen = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as NavigatorWithConnection).connection?.saveData === true;
-    const update = () => setEnabled(!saveData && !smallScreen.matches && !reducedMotion.matches);
+    const update = () => setEnabled(!saveData && !reducedMotion.matches);
 
     update();
-    smallScreen.addEventListener("change", update);
     reducedMotion.addEventListener("change", update);
     return () => {
-      smallScreen.removeEventListener("change", update);
       reducedMotion.removeEventListener("change", update);
     };
   }, []);
