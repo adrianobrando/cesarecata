@@ -3,8 +3,22 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import CookieBanner from "../components/ui/CookieBanner";
 import Footer from "../components/ui/Footer";
 import Header from "../components/ui/Header";
-import { IS_INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, robotsMetadata } from "@/lib/site";
 import "./globals.css";
+
+const WEBSITE_URL = "https://cesarecatacesare.it";
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: WEBSITE_URL,
+  author: {
+    "@type": "Person",
+    name: SITE_NAME,
+  },
+  image: new URL(DEFAULT_OG_IMAGE, WEBSITE_URL).toString(),
+};
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -22,7 +36,7 @@ export const metadata: Metadata = {
   description:
     "Il sito ufficiale di Cesare Catà: libri, lezioni-spettacolo, corsi e viaggi letterari tra filosofia, poesia e Shakespeare.",
   icons: { icon: "/images/favicon-ce.png" },
-  robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  robots: robotsMetadata(),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,6 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <Footer />
         <CookieBanner />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

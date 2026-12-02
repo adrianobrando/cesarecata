@@ -5,6 +5,24 @@ export const IS_INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 export const SITE_NAME = "Cesare Catà";
 export const DEFAULT_OG_IMAGE = "/images/bg_cesare-header1.webp";
 
+export function robotsMetadata(noindex = false): NonNullable<Metadata["robots"]> {
+  const index = IS_INDEXABLE && !noindex;
+
+  return {
+    index,
+    follow: index,
+    googleBot: index
+      ? {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        }
+      : { index: false, follow: false },
+  };
+}
+
 type PageSeo = {
   title: string;
   description: string;
@@ -27,6 +45,8 @@ export function pageMetadata({ title, description, path, image = DEFAULT_OG_IMAG
       description,
       images: [{ url: image }],
     },
-    ...(noindex ? { robots: { index: false, follow: false } } : {}),
+    twitter: { card: "summary_large_image" },
+    other: { "article:publisher": "https://www.facebook.com/cesare.cata" },
+    robots: robotsMetadata(noindex),
   };
 }

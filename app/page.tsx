@@ -4,16 +4,16 @@ import { Suspense } from "react";
 import Hero from "@/components/ui/Hero";
 import HomeSections from "@/components/ui/HomeSections";
 import HomeUpcomingEvents from "@/components/ui/HomeUpcomingEvents";
-import { pageMetadata, SITE_NAME } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata = {
   ...pageMetadata({
-    title: `${SITE_NAME} | Sito ufficiale`,
+    title: "Cesare Catà | Letteratura, Filosofia, Viaggi ed Eventi",
     description:
-      "Il sito ufficiale di Cesare Catà: scopri libri, lezioni-spettacolo, corsi e viaggi letterari tra filosofia, poesia e Shakespeare.",
+      "Filosofo e performer teatrale, storyteller, shakespeariano scatenato. Scopri gli spettacoli, i libri, i corsi di Cesare Catà.",
     path: "/",
   }),
-  title: { absolute: `${SITE_NAME} | Sito ufficiale` },
+  title: { absolute: "Cesare Catà | Letteratura, Filosofia, Viaggi ed Eventi" },
 };
 
 export default function Home() {
