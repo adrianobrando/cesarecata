@@ -82,7 +82,7 @@ export default function BooksCarousel({ books }: { books: Libro[] }) {
         onScroll={updateActivePage}
         className="overflow-x-auto scroll-smooth motion-reduce:scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <ul className="grid w-full auto-cols-[100%] grid-flow-col grid-rows-2 gap-6 md:auto-cols-[calc((100%_-_1.5rem)_/_2)]">
+        <ul className="grid w-full auto-cols-[100%] grid-flow-col grid-rows-[auto_auto] items-start gap-6 md:auto-cols-[calc((100%_-_1.5rem)_/_2)]">
           {books.map((libro, index) => (
             <li
               key={libro.id}
@@ -92,7 +92,7 @@ export default function BooksCarousel({ books }: { books: Libro[] }) {
               id={libro.id}
               className="scroll-mt-24"
             >
-              <article className="relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl bg-white p-4 sm:gap-4 md:flex-row md:items-stretch">
+              <article className="relative flex flex-col items-center gap-3 overflow-hidden rounded-2xl bg-white p-4 sm:gap-4 md:flex-row md:items-stretch">
                 <div className="relative aspect-[2/3] w-[44%] max-w-[190px] shrink-0 overflow-hidden rounded-md bg-light-blue md:w-[38%] md:max-w-none md:self-start">
                   <Image
                     src={libro.image}
