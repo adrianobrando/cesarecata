@@ -25,6 +25,6 @@ export const viaggi = [
     image: "/images/cotswolds-paesaggio.webp",
     imageAlt: "Paesaggio dei Cotswolds in Inghilterra",
     description:
-      "Partendo da Stratford-upon-Avon e spostandosi tra i Cotswolds e Oxford, il viaggio propone un percorso sulle orme di Shakespeare, Virginia Woolf, Jane Austen e Tolkien, tra le grandi pagine di autori memorabili e gli incanti della campagna inglese.",
+      "Partendo da Stratford-upon-Avon e spostandosi tra le Costwolds e Oxford, il viaggio propone un percorso sulle orme di Shakespeare, Virginia Woolf, Jane Austen e Tolkien, tra le grandi pagine di autori memorabili e gli incanti della campagna inglese.",
   },
 ];
