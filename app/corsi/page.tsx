@@ -78,13 +78,6 @@ export default function CorsiPage() {
                 </summary>
 
                 <div className="border-t border-dark-blue/10 px-5 py-6 sm:px-7 sm:py-8">
-                  {corso.audience && (
-                    <div className="mb-5">
-                      <p className="font-sans text-sm font-medium text-primary-blue">
-                        {corso.audience}
-                      </p>
-                    </div>
-                  )}
                   <div className="space-y-5 leading-relaxed text-slate-700">
                     {corso.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>

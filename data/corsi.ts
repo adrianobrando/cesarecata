@@ -7,7 +7,6 @@ type CourseSection = {
 type Course = {
   title: string;
   subtitle?: string;
-  audience?: string;
   paragraphs: string[];
   sections?: CourseSection[];
 };
@@ -15,8 +14,7 @@ type Course = {
 export const corsi: Course[] = [
   {
     title: "Le Parole degli Eroi",
-    subtitle: "Percorso didattico",
-    audience: "Per gli alunni della V Elementare",
+    subtitle: "Percorso didattico · Per le V elementari",
     paragraphs: [
       "Il percorso didattico mira a un potenziamento linguistico ed espressivo degli alunni partecipanti, attraverso un una scoperta delle fiabe e dei miti di diverse tradizioni. Il percorso si propone di portare gli alunni a una acquisizione consapevole di nuovi vocaboli, fornendo altresì una conoscenza di base della struttura delle parole attraverso l'incontro con le etimologie greche e latine dei termini italiani.",
       "Il percorso possiede una struttura multidisciplinare, in cui allo studio e alla conoscenza della lingua italiana con le sue etimologie si affiancano approfondimenti negli ambiti della intercultura, della geostoria, della filosofia, della lingua francese e della lingua inglese. Concentrandosi su miti e fiabe e dunque sulle strutture narrative alla base dei racconti tradizionali, il percorso costituisce inoltre una introduzione all'arte dello storytelling, utile per gli alunni al fine di apprendere le forme tramite cui comunicare concetti complessi e declinare in forma scritta e orale il proprio stato interiore ed emotivo.",
@@ -111,8 +109,7 @@ export const corsi: Course[] = [
   {
     title: "“How stand I then?”",
     subtitle:
-      "Alla scoperta del linguaggio e dell'intelligenza emotiva con il teatro di Shakespeare",
-    audience: "Percorso Didattico per le Classi IV e V dei Licei",
+      "Alla scoperta del linguaggio e dell'intelligenza emotiva con il teatro di Shakespeare · Per le classi IV e V dei Licei",
     paragraphs: [
       "Il percorso didattico mira a un potenziamento linguistico ed espressivo degli alunni partecipanti, per una (ri)scoperta delle capacità di analisi e comprensione di un testo complesso in relazione alla gestione della propria intelligenza emotiva. In questa prospettiva, viene proposto ai partecipanti un incontro con alcuni testi del teatro shakespeariano e con i concetti e i termini in esso contenuti, sia in in lingua italiana che in in lingua inglese, e sempre in relazione alle etimologie dei vari vocaboli presi in esame.",
       "La sfera emotiva rappresenta un punto focale dell'attività formativa in chiave umanistica: il riconoscimento, l'accettazione, la consapevolezza e la capacità di esprimere e condividere i moti interiori dello spirito sono infatti alcuni tra i traguardi più alti dell'educazione umanistica. In questo senso, il teatro di William Shakespeare può fungere come un'importante e intrigante chiave per veicolare le capacità di riconoscimento e comunicazione dei propri sentimenti, fornendo quegli strumenti espressivi e di autonalisi che divengono sempre più deficitaria nella nuova realtà contemporanea. Mancando infatti i termini-concetti essenziali in una sempre crescente penuria verborum, ciò che non viene espresso rimane pericolosamente nebuloso, per una sorta di alessitimia globale, nei confronti della quale la letteratura e la filosofia possono fornire un prezioso antidoto.",
