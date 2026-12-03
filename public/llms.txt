@@ -1,0 +1,53 @@
+# Cesare Catà
+
+> Sito ufficiale di Cesare Catà, filosofo e performer teatrale. Contenuti su letteratura, filosofia, Shakespeare, lezioni-spettacolo, corsi, libri e viaggi letterari.
+
+## Pagine principali
+
+- [Home](https://cesarecatacesare.it/)
+- [Biografia](https://cesarecatacesare.it/biografia): percorso, formazione e attività culturale di Cesare Catà.
+- [Lezioni-spettacolo](https://cesarecatacesare.it/lezioni-spettacolo): elenco degli spettacoli e delle relative schede.
+- [Calendario eventi](https://cesarecatacesare.it/calendario): date, sedi e informazioni sugli eventi.
+- [Corsi](https://cesarecatacesare.it/corsi): corsi e percorsi formativi.
+- [Libri e scritti](https://cesarecatacesare.it/libri-e-scritti): pubblicazioni e opere di Cesare Catà.
+- [Viaggi letterari](https://cesarecatacesare.it/viaggi-letterari): itinerari dedicati alla letteratura e alla cultura.
+- [Contatti](https://cesarecatacesare.it/contatti): informazioni per contattare Cesare Catà.
+
+## Lezioni-spettacolo
+
+- [Odissea Juke-Box](https://cesarecatacesare.it/lezioni-spettacolo/odissea-juke-box)
+- [Se Giasone fosse rimasto Single](https://cesarecatacesare.it/lezioni-spettacolo/se-giasone-fosse-rimasto-single)
+- [Shakespeare Juke-box](https://cesarecatacesare.it/lezioni-spettacolo/shakespeare-juke-box)
+- [Ginevra ne vale la pena](https://cesarecatacesare.it/lezioni-spettacolo/ginevra-ne-vale-la-pena)
+- [Prestatemi orecchio](https://cesarecatacesare.it/lezioni-spettacolo/prestatemi-orecchio)
+- [Orfeo, le Selkies e mi Nonnu](https://cesarecatacesare.it/lezioni-spettacolo/orfeo-le-selkies-e-mi-nonnu)
+- [Fate Caprine & Cavalieri Erranti](https://cesarecatacesare.it/lezioni-spettacolo/fate-caprine-cavalieri-erranti)
+- [Cercasi Silvia disperatamente](https://cesarecatacesare.it/lezioni-spettacolo/cercasi-silvia-disperatamente)
+- [Se Sei Perseo](https://cesarecatacesare.it/lezioni-spettacolo/se-sei-perseo)
+- [Il Labirinto e l'Abbandono](https://cesarecatacesare.it/lezioni-spettacolo/il-labirinto-e-l-abbandono)
+- [L'Urlo della Farfalla](https://cesarecatacesare.it/lezioni-spettacolo/l-urlo-della-farfalla)
+- [Giura che senza me mai più godrai](https://cesarecatacesare.it/lezioni-spettacolo/giura-che-senza-me-mai-piu-godrai)
+- [Gangs Or Love](https://cesarecatacesare.it/lezioni-spettacolo/gangs-or-love)
+- [Pasticci di Puck](https://cesarecatacesare.it/lezioni-spettacolo/pasticci-di-puck)
+- [La vuota corona](https://cesarecatacesare.it/lezioni-spettacolo/la-vuota-corona)
+- [Le Streghe e il Destino](https://cesarecatacesare.it/lezioni-spettacolo/le-streghe-e-il-destino)
+- [Tue so' le laudi](https://cesarecatacesare.it/lezioni-spettacolo/tue-so-le-laudi)
+- [Contro il morire della luce](https://cesarecatacesare.it/lezioni-spettacolo/contro-il-morire-della-luce)
+- [L'importanza di essere Wild(e)](https://cesarecatacesare.it/lezioni-spettacolo/l-importanza-di-essere-wild-e)
+- [La vita invisibile](https://cesarecatacesare.it/lezioni-spettacolo/la-vita-invisibile)
+- [La mUSA nel bicchiere](https://cesarecatacesare.it/lezioni-spettacolo/la-musa-nel-bicchiere)
+- [Rien de Rien](https://cesarecatacesare.it/lezioni-spettacolo/rien-de-rien)
+- [Frankenstein Love](https://cesarecatacesare.it/lezioni-spettacolo/frankenstein-love)
+- [La geniale cortigiana](https://cesarecatacesare.it/lezioni-spettacolo/la-geniale-cortigiana)
+- [In Terribile Stato](https://cesarecatacesare.it/lezioni-spettacolo/in-terribile-stato)
+- [Io Dico Dio Tutto Infinito](https://cesarecatacesare.it/lezioni-spettacolo/io-dico-dio-tutto-infinito)
+- [Lezione-spettacolo su Heidegger e il Nazismo esoterico](https://cesarecatacesare.it/lezioni-spettacolo/lezione-spettacolo-su-heidegger-e-il-nazismo-esoterico)
+- [Per profondersi in un bacio](https://cesarecatacesare.it/lezioni-spettacolo/per-profondersi-in-un-bacio)
+- [Ma tu sei la pianta](https://cesarecatacesare.it/lezioni-spettacolo/ma-tu-sei-la-pianta)
+- [Mai figli per questo mondo](https://cesarecatacesare.it/lezioni-spettacolo/mai-figli-per-questo-mondo)
+- [Per salvare la Contea](https://cesarecatacesare.it/lezioni-spettacolo/per-salvare-la-contea)
+
+## Risorse tecniche
+
+- [Sitemap XML](https://cesarecatacesare.it/sitemap.xml)
+- [Indicazioni per i crawler](https://cesarecatacesare.it/robots.txt)
