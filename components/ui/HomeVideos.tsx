@@ -37,6 +37,34 @@ const videos = [
     id: "yAXzcXObSws",
     title: "Shakespeare On The Beach 2023 - Lezione-spettacolo su Il Mercante di Venezia di Cesare Catà",
   },
+  {
+    id: "TEB-vbgeIvw",
+    title: "L’Odissea: il viaggio che insegna a diventare sé stessi | Cesare Catà",
+  },
+  {
+    id: "Ofm_-PgmloI",
+    title: "Il tradimento di Cesare secondo Shakespeare | Cesare Catà",
+  },
+  {
+    id: "llYnHf6WX-Q",
+    title: "Cesare Catà - Addio Cavaliere! Filosofia e destino del corteggiamento",
+  },
+  {
+    id: "ucLqVHhBSYw",
+    title: "Popsophia 2020 - “Via col Vento” con Cesare Catà",
+  },
+  {
+    id: "4j_9nE5-kzU",
+    title: "Shakespeare On the Beach: lezione-spettacolo sull'Otello. A cura di Cesare Catà",
+  },
+  {
+    id: "OcTEoVwhU2g",
+    title: "Marche telling | I Mazzamurelli, folletti marchigiani",
+  },
+  {
+    id: "y-SiYjT9rZk",
+    title: "Storia e segreti de la scuola di Atene di Raffaello Sanzio",
+  },
 ];
 
 export default function HomeVideos() {
@@ -128,9 +156,9 @@ export default function HomeVideos() {
       <motion.div
         ref={carouselRef}
         role="region"
-        aria-label="Video: scorri orizzontalmente su dispositivi mobili"
+        aria-label="Video: scorri orizzontalmente"
         tabIndex={0}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -139,7 +167,7 @@ export default function HomeVideos() {
         {videos.map((video) => (
           <article
             key={video.id}
-            className="relative aspect-video min-h-[200px] w-[calc(100%-2rem)] min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl bg-dark-blue lg:w-full"
+            className="relative aspect-video min-h-[200px] w-[calc(100%-2rem)] min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl bg-dark-blue lg:w-[calc((100%_-_3rem)/3)]"
           >
             {playingId === video.id ? (
               <>
@@ -227,7 +255,7 @@ export default function HomeVideos() {
           </article>
         ))}
       </motion.div>
-      <nav aria-label="Navigazione video" className="mt-4 flex items-center justify-end gap-3 lg:hidden">
+      <nav aria-label="Navigazione video" className="mt-4 flex items-center justify-end gap-3">
         <button
           type="button"
           aria-label="Video precedente"
