@@ -6,6 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import AnimatedText from "./AnimatedText";
 import Button from "./Button";
 
+declare global {
+  interface Window {
+    _iub?: { cs?: { api?: { openPreferences?: () => void } } };
+  }
+}
+
 const videos = [
   {
     id: "5RdFVV-kARk",
@@ -35,7 +41,10 @@ const videos = [
 
 export default function HomeVideos() {
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const playerRef = useRef<HTMLIFrameElement>(null);
+  const [playerBlocked, setPlayerBlocked] = useState(false);
+  const [preferencesUnavailable, setPreferencesUnavailable] = useState(false);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lastPlayingId = useRef<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -44,7 +53,26 @@ export default function HomeVideos() {
   useEffect(() => {
     if (playingId) {
       lastPlayingId.current = playingId;
-      playerRef.current?.focus();
+      const container = playerContainerRef.current;
+      if (!container) return;
+
+      const updateBlocked = () => {
+        const player = container.querySelector("iframe");
+        setPlayerBlocked(
+          !!player && player.getAttribute("src") === "about:blank" &&
+          (player.hasAttribute("data-cmp-src") || player.hasAttribute("data-suppressedsrc"))
+        );
+      };
+      const observer = new MutationObserver(updateBlocked);
+      observer.observe(container, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src", "data-cmp-src", "data-suppressedsrc"],
+      });
+      updateBlocked();
+      closeRef.current?.focus();
+      return () => observer.disconnect();
     } else if (lastPlayingId.current) {
       triggerRefs.current[lastPlayingId.current]?.focus();
       lastPlayingId.current = null;
@@ -61,6 +89,15 @@ export default function HomeVideos() {
       left: direction * (firstVideo.offsetWidth + gap),
       behavior: reduceMotion ? "instant" : "smooth",
     });
+  }
+
+  function openPrivacyPreferences() {
+    const api = window._iub?.cs?.api;
+    if (api?.openPreferences) {
+      api.openPreferences();
+    } else {
+      setPreferencesUnavailable(true);
+    }
   }
 
   return (
@@ -106,17 +143,45 @@ export default function HomeVideos() {
           >
             {playingId === video.id ? (
               <>
-                <iframe
-                  ref={playerRef}
-                  className="absolute inset-0 h-full w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&controls=1&playsinline=1`}
-                  title={video.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <div
+                  ref={playerContainerRef}
+                  inert={playerBlocked || undefined}
+                  className={`absolute inset-0 ${playerBlocked ? "pointer-events-none opacity-0" : ""}`}
+                >
+                  <iframe
+                    className="h-full w-full"
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&controls=1&playsinline=1`}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+                {playerBlocked && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 py-12 text-center text-sm text-white sm:text-base">
+                    <p>Il video è bloccato dalle tue preferenze sulla privacy.</p>
+                    <button
+                      type="button"
+                      onClick={openPrivacyPreferences}
+                      className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Modifica le preferenze privacy
+                    </button>
+                    {preferencesUnavailable && (
+                      <p role="alert">Preferenze privacy non disponibili. Puoi guardare il video su YouTube.</p>
+                    )}
+                    <a
+                      href={`https://www.youtube.com/watch?v=${video.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Guarda il video su YouTube
+                    </a>
+                  </div>
+                )}
                 <button
-                  ref={(node) => { triggerRefs.current[video.id] = node; }}
+                  ref={closeRef}
                   type="button"
                   aria-label={`Chiudi video: ${video.title}`}
                   onClick={() => setPlayingId(null)}
@@ -127,9 +192,14 @@ export default function HomeVideos() {
               </>
             ) : (
               <button
+                ref={(node) => { triggerRefs.current[video.id] = node; }}
                 type="button"
                 aria-label={`Riproduci: ${video.title}`}
-                onClick={() => setPlayingId(video.id)}
+                onClick={() => {
+                  setPlayerBlocked(false);
+                  setPreferencesUnavailable(false);
+                  setPlayingId(video.id);
+                }}
                 className="absolute inset-0 w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
                 <Image
