@@ -66,7 +66,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: show.title,
     description: show.description.replace(/\s+/g, " ").trim().slice(0, 160),
     path: `/lezioni-spettacolo/${show.id}`,
-    image: show.image,
   });
 }
 
