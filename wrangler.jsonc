@@ -10,5 +10,14 @@
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://cesarecatacesare.it",
     "NEXT_PUBLIC_SUPABASE_URL": "https://vqdmwrpdfkfsufaizkb.supabase.co"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
   }
 }
