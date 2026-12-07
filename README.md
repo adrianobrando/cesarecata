@@ -27,6 +27,12 @@ Fraunces viene usato per `h1`, `h2` e gli elementi con classe `logo`; DM Sans
 è il font predefinito. Sono disponibili anche le utility `font-display` e
 `font-sans`.
 
+## Build Cloudflare
+
+Esegui `npm run build:cloudflare` per generare il Worker e gli asset in
+`.open-next`. La configurazione è in `wrangler.jsonc`; il deployment OpenNext
+richiede Cloudflare Workers, non l'output statico di Cloudflare Pages.
+
 ## Supabase
 
 Crea un file `.env.local` nella cartella del progetto con i valori del progetto
@@ -45,7 +51,7 @@ essere incluse nel codice destinato al browser durante la build.
 
 Usa `getSupabase()` da `@/lib/supabase` per le operazioni pubbliche e
 `getSupabaseAdmin()` da `@/lib/supabase-admin` esclusivamente nel codice server,
-durante la gestione della richiesta. Su Cloudflare Pages configurare tutte e tre
+durante la gestione della richiesta. Su Cloudflare Workers configurare tutte e tre
 le variabili Supabase come binding per ogni ambiente (produzione e anteprima):
 i client le leggono a runtime dai binding della richiesta, senza incorporare
 valori di build. Se mancanti a runtime, viene segnalato un errore; i valori
@@ -84,7 +90,7 @@ seguito da un salvataggio fallito può lasciare un file inutilizzato nel bucket.
 L'ora inserita usa il fuso del dispositivo e la lista mostra l'ora di Roma.
 Il calendario pubblico `/calendario` mostra gli eventi futuri leggibili tramite
 le policy RLS, aggiornati a ogni richiesta, con gli orari in `Europe/Rome`.
-Anche la homepage è dinamica sul runtime Edge: mostra al massimo tre prossimi
+Anche la homepage è dinamica: mostra al massimo tre prossimi
 eventi e nasconde la sezione quando non ce ne sono.
 La pagina `/lezioni-spettacolo` conta le date future per `show_reference` a
 ogni richiesta. Il limite di righe dell'API Supabase deve coprire tutti gli

@@ -1,5 +1,3 @@
-export const runtime = 'edge';
-
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminToken, isAdmin, isSameOrigin, passwordMatches, SESSION_SECONDS } from "@/lib/admin-auth";
 

@@ -1,5 +1,3 @@
-export const runtime = 'edge';
-
 import { connection } from "next/server";
 import { Suspense } from "react";
 import AnimatedText from "@/components/ui/AnimatedText";

@@ -1,5 +1,3 @@
-export const runtime = "edge";
-
 import { Suspense } from "react";
 import Hero from "@/components/ui/Hero";
 import HomeSections from "@/components/ui/HomeSections";
