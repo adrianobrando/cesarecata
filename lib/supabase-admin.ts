@@ -7,7 +7,9 @@ export function getSupabaseAdmin() {
   const { url, key } = getSupabaseConfig("SUPABASE_SERVICE_ROLE_KEY");
   return createClient(url, key, {
     global: {
-      fetch: fetch,
+      fetch: (input, init) => {
+        return fetch(input, { ...init, redirect: "follow" });
+      },
     },
     auth: {
       autoRefreshToken: false,
