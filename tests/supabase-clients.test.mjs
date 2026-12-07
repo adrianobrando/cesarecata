@@ -13,6 +13,8 @@ for (const [file, factory, keyName] of [
 ]) {
   test(`${factory} uses the runtime fetch without persistent or refreshing sessions`, async () => {
     const calls = [];
+    let configReads = 0;
+    let clientsCreated = 0;
     const runtimeFetch = async (url, options) => {
       calls.push({ url: String(url), options });
       return new Response("[]", { headers: { "content-type": "application/json" } });
@@ -28,9 +30,18 @@ for (const [file, factory, keyName] of [
       fetch: runtimeFetch,
       require(specifier) {
         if (specifier === "server-only") return {};
+        if (specifier === "@supabase/supabase-js") {
+          return {
+            createClient(...args) {
+              clientsCreated++;
+              return require(specifier).createClient(...args);
+            },
+          };
+        }
         if (specifier === "./supabase-env") {
           return {
             getSupabaseConfig(requestedKey) {
+              configReads++;
               assert.equal(requestedKey, keyName);
               return { url: "https://example.supabase.co", key: "test-key" };
             },
@@ -40,7 +51,11 @@ for (const [file, factory, keyName] of [
       },
     });
 
+    assert.equal(configReads, 0);
+    assert.equal(clientsCreated, 0);
     const client = exports[factory]();
+    assert.equal(configReads, 1);
+    assert.equal(clientsCreated, 1);
     assert.equal(client.auth.persistSession, false);
     assert.equal(client.auth.autoRefreshToken, false);
     const { error } = await client.from("events").select("*");

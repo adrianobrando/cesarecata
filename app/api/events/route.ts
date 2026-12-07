@@ -1,5 +1,3 @@
-export const runtime = 'edge';
-
 import { NextRequest, NextResponse } from "next/server";
 import { isAdmin, isSameOrigin } from "@/lib/admin-auth";
 import { duplicateEventMessage } from "@/lib/event-duplicates";
@@ -8,12 +6,14 @@ import { getSupabase } from "@/lib/supabase";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export async function GET() {
-  const { data, error } = await getSupabase().from("events").select("*").order("event_date", { ascending: true });
-  if (error) {
-    console.error("Errore nel recupero degli eventi:", error);
+  try {
+    const { data, error } = await getSupabase().from("events").select("*").order("event_date", { ascending: true });
+    if (error) throw error;
+    return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error("[API EVENTS GET] Errore completo:", error);
     return NextResponse.json({ error: "Impossibile caricare gli eventi." }, { status: 500 });
   }
-  return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: NextRequest) {

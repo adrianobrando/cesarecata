@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createAdminToken, passwordMatches, SESSION_SECONDS, verifyAdminToken } from "../lib/admin-auth.ts";
+import { createAdminToken, isAdmin, passwordMatches, SESSION_SECONDS, verifyAdminToken } from "../lib/admin-auth.ts";
 import { parseEventInput } from "../lib/event-input.ts";
 import { spettacoli } from "../data/spettacoli.ts";
 
@@ -14,6 +14,23 @@ test("admin sessions expire and reject tampering or password rotation", async ()
   assert.equal(await verifyAdminToken(undefined, "strong-password", now), false);
   assert.equal(await passwordMatches("wrong", "strong-password"), false);
   assert.equal(await passwordMatches("strong-password", "strong-password"), true);
+});
+
+test("admin authentication reads the password when handling each request", async () => {
+  const previous = process.env.ADMIN_PASSWORD;
+  const token = await createAdminToken("first-password");
+  const request = { cookies: { get: () => ({ value: token }) } };
+  try {
+    process.env.ADMIN_PASSWORD = "first-password";
+    assert.equal(await isAdmin(request), true);
+    process.env.ADMIN_PASSWORD = "second-password";
+    assert.equal(await isAdmin(request), false);
+    delete process.env.ADMIN_PASSWORD;
+    assert.equal(await isAdmin(request), false);
+  } finally {
+    if (previous === undefined) delete process.env.ADMIN_PASSWORD;
+    else process.env.ADMIN_PASSWORD = previous;
+  }
 });
 
 test("event input validates fields and clears prevendita for free events", () => {

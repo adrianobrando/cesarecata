@@ -1,0 +1,23 @@
+{
+  "main": ".open-next/worker.js",
+  "name": "cesarecata-worker",
+  "compatibility_date": "2024-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://cesarecatacesare.it",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://vqdmwrpddfkxsufaizkb.supabase.co"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
