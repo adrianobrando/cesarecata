@@ -55,7 +55,7 @@ durante la gestione della richiesta. Su Cloudflare Workers configurare tutte e t
 le variabili Supabase come binding per ogni ambiente (produzione e anteprima):
 i client le leggono a runtime dai binding della richiesta, senza incorporare
 valori di build. Se mancanti a runtime, viene segnalato un errore; i valori
-segnaposto sono ammessi solo durante la build.
+sono richiesti ogni volta che viene creato un client, anche durante la build.
 Entrambi i client usano il `fetch` globale del runtime e non persistono né
 aggiornano automaticamente le sessioni.
 Il client admin ignora le policy RLS: usalo solo per operazioni autorizzate.

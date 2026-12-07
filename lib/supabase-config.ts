@@ -9,17 +9,13 @@ type SupabaseEnv = {
 export function resolveSupabaseConfig(
   env: SupabaseEnv,
   keyName: SupabaseKeyName,
-  isBuild: boolean,
 ) {
   const url = env.NEXT_PUBLIC_SUPABASE_URL;
   const key = env[keyName];
 
-  if ((!url || !key) && !isBuild) {
+  if (!url || !key) {
     throw new Error(`Configura NEXT_PUBLIC_SUPABASE_URL e ${keyName}.`);
   }
 
-  return {
-    url: url || "https://placeholder.supabase.co",
-    key: key || "placeholder-key",
-  };
+  return { url, key };
 }
