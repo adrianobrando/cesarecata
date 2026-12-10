@@ -22,6 +22,7 @@ const nextConfig = (phase: string): NextConfig => ({
       { source: "/literary-travels", destination: "/viaggi-letterari", statusCode: 301 },
       { source: "/upcoming-events", destination: "/calendario", statusCode: 301 },
       { source: "/portfolio/:slug*", destination: "/libri-e-scritti", statusCode: 301 },
+      { source: "/magicalafternoon", destination: "/lezioni-spettacolo", statusCode: 301 },
     ];
   },
   /* config options here */
